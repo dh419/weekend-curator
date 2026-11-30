@@ -54,7 +54,7 @@ jobs:
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           HOME_ADDRESS: ${{ secrets.HOME_ADDRESS }}
           HOME_COORDS: ${{ secrets.HOME_COORDS }}
           FAMILY_PROFILE: ${{ secrets.FAMILY_PROFILE }}
