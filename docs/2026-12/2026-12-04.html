@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>12.05~12.06 주말 나들이 6선</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+    }
+    header .sub { font-size: 0.85rem; opacity: 0.9; margin-bottom: 6px; }
+    header h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 12px; }
+    .weather-strip { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.88rem; }
+    .weather-pill {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .spot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .spot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+      border-color: #93c5fd;
+    }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+    .badge.outing { background: var(--green-soft); color: var(--green); }
+    .badge.festival { background: var(--purple-soft); color: var(--purple); }
+    .badge.sat { background: var(--amber-soft); color: var(--amber); }
+    .badge.sun { background: var(--primary-soft); color: var(--primary); }
+    .spot-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .spot-drive { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+    .spot-summary { font-size: 0.9rem; color: #334155; margin-bottom: 16px; line-height: 1.5; }
+    .spot-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .noodle-tag {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .detail-box {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .detail-box strong { display: block; margin-bottom: 6px; color: #0f172a; }
+    .noodle-detail {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .map-btn {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      background: #03c75a;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .map-btn.sub { background: #2563eb; }
+    .map-btn.site { background: #475569; }
+    .check-label { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; font-size: 0.9rem; }
+    .extra-section {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .section-head h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .section-head .section-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .extra-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .extra-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+      border-color: #93c5fd;
+    }
+    .extra-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      margin-top: auto;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .blog-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #1e3a8a;
+    }
+    .blog-box strong { display: block; margin-bottom: 6px; color: #1d4ed8; }
+    .blog-sub { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #bfdbfe; }
+    .blog-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .blog-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      font-size: 0.86rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .blog-link-item:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+    .blog-link-title { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .blog-link-meta { font-size: 0.76rem; color: var(--muted); flex-shrink: 0; }
+    .addr-meta { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .extra-card .spot-title { margin-bottom: 2px; }
+    .extra-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .mini-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .mini-box strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .badge.play { background: #e0f2fe; color: #0369a1; }
+    .badge.meal { background: #fef2f2; color: #dc2626; }
+    .badge.mild { background: var(--green-soft); color: var(--green); }
+    /*__WC_DARK_THEME__*/
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --primary: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.2);
+      --green: #34d399;
+      --green-soft: rgba(16, 185, 129, 0.18);
+      --purple: #c084fc;
+      --purple-soft: rgba(168, 85, 247, 0.2);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    :root[data-theme="dark"] .spot-summary,
+    :root[data-theme="dark"] .info-box,
+    :root[data-theme="dark"] .modal-body { color: #cbd5e1 !important; }
+    :root[data-theme="dark"] .noodle-tag { background: rgba(245, 158, 11, 0.14) !important; border-color: rgba(245, 158, 11, 0.35) !important; color: #fde68a !important; }
+    :root[data-theme="dark"] .modal-box,
+    :root[data-theme="dark"] .ck-box { background: #111827 !important; border: 1px solid #334155; }
+    :root[data-theme="dark"] .info-box { background: #0f172a !important; border-color: #334155 !important; }
+        :root[data-theme="dark"] .modal { background: #111827 !important; color: #f1f5f9 !important; border: 1px solid #334155; }
+    :root[data-theme="dark"] .detail-box { background: #0f172a !important; border: 1px solid #334155 !important; color: #cbd5e1 !important; }
+    :root[data-theme="dark"] .detail-box strong { color: #f8fafc !important; }
+    :root[data-theme="dark"] .detail-box strong[style*="#166534"] { color: #4ade80 !important; }
+    :root[data-theme="dark"] #mParking { color: #bbf7d0 !important; }
+    :root[data-theme="dark"] .detail-box p,
+    :root[data-theme="dark"] .noodle-detail p,
+    :root[data-theme="dark"] .check-label { color: #cbd5e1 !important; }
+    :root[data-theme="dark"] .noodle-detail { background: rgba(245, 158, 11, 0.14) !important; border-color: rgba(245, 158, 11, 0.35) !important; color: #e2e8f0 !important; }
+    :root[data-theme="dark"] #mNoodleName { color: #fbbf24 !important; }
+    :root[data-theme="dark"] .close-btn { background: #1e293b !important; color: #f1f5f9 !important; }
+    :root[data-theme="dark"] .spot-footer { color: #a5b4fc !important; }
+    :root[data-theme="dark"] .mini-box { background: #0f172a; border-color: #334155; color: #cbd5e1; }
+    :root[data-theme="dark"] .extra-footer { color: #a5b4fc !important; }
+    :root[data-theme="dark"] .blog-box { background: rgba(59, 130, 246, 0.12) !important; border-color: rgba(96, 165, 250, 0.35) !important; color: #dbeafe !important; }
+    :root[data-theme="dark"] .blog-box strong { color: #93c5fd !important; }
+    :root[data-theme="dark"] .blog-sub { border-top-color: rgba(96, 165, 250, 0.3); }
+    :root[data-theme="dark"] .blog-link-item { background: #0f172a !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+    :root[data-theme="dark"] .blog-link-item:hover { border-color: #818cf8 !important; background: #1e293b !important; }
+    :root[data-theme="dark"] .badge.play { background: rgba(14, 165, 233, 0.2); color: #38bdf8; }
+    :root[data-theme="dark"] .badge.meal { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="sub">📍 동탄 출발 · 👧 은우(7세) &amp; 👦 우준(3세) 맞춤 대시보드 (12.05~12.06)</div>
+      <h1>12.05~12.06 주말 나들이 6선</h1>
+      <div class="weather-strip">
+        <span class="weather-pill">토(12.05) 흐리고 비 6~10℃</span><span class="weather-pill">일(12.06) 흐리고 비 10~15℃</span><span class="weather-pill">미세먼지 토 오전 나쁨→오후 보통 / 일 좋음~보통</span>
+      </div>
+    </header>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterSpots('all', this)">전체 (6)</button>
+      <button class="filter-btn" onclick="filterSpots('outing', this)">🌳 나들이 (3)</button>
+      <button class="filter-btn" onclick="filterSpots('festival', this)">🎉 축제·전시 (3)</button>
+      <button class="filter-btn" onclick="filterSpots('near', this)">⚡ 20분 이내</button>
+      <button class="filter-btn" onclick="scrollToSection('home-play-section')">🏠 집안 놀이 (3)</button>
+      <button class="filter-btn" onclick="scrollToSection('kids-meal-section')">🍳 아이 요리 (6)</button>
+      <button class="filter-btn" onclick="openChecklist()">📋 준비물 팩</button>
+    </div>
+
+    <div class="card-grid" id="grid"></div>
+
+    <section class="extra-section" id="home-play-section">
+      <div class="section-head">
+        <h2>🏠 추위·휴식 대비 집안 놀이 3종 추천</h2>
+        <span class="section-sub">은우(7세) &amp; 우준(3세) 함께 노는 저소음·저준비물 놀이 (카드 클릭 시 후기/링크 보기)</span>
+      </div>
+      <div class="extra-grid" id="homePlayGrid"></div>
+    </section>
+
+    <section class="extra-section" id="kids-meal-section">
+      <div class="section-head">
+        <h2>🍳 토·일 애들 먹일 비매운 요리 6종 추천</h2>
+        <span class="section-sub">맵지 않고 순한 국물·부드러운 식감 중심 (매운 양념 0% · 카드 클릭 시 후기/링크 보기)</span>
+      </div>
+      <div class="extra-grid" id="kidsMealGrid"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <div class="badges" id="mBadges"></div>
+          <h2 id="mTitle" style="font-size:1.35rem;"></h2>
+          <div id="mDrive" class="spot-drive" style="margin-top:4px; margin-bottom:0;"></div>
+          <div id="mPlaceAddr" class="addr-meta" style="display:none;"></div>
+        </div>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="detail-box">
+        <strong>👧 은우(7세) 맞춤 포인트</strong>
+        <p id="mGirl"></p>
+      </div>
+      <div class="detail-box">
+        <strong>👦 우준(3세) 맞춤 포인트</strong>
+        <p id="mBoy"></p>
+      </div>
+      <div class="detail-box">
+        <strong>🚼 유모차 &amp; 편의시설 팁</strong>
+        <p id="mTip"></p>
+      </div>
+      <div class="detail-box" style="background:#f0fdf4; border:1px solid #bbf7d0;">
+        <strong style="color:#166534;">🅿️ 주차장 정보 &amp; 주차 팁</strong>
+        <p id="mParking" style="color:#14532d;"></p>
+      </div>
+      <div class="noodle-detail">
+        <strong id="mNoodleName" style="color:#92400e; display:block; margin-bottom:4px;"></strong>
+        <p id="mNoodleDesc"></p>
+        <div id="mFoodAddr" class="addr-meta" style="display:none;"></div>
+      </div>
+      <div class="blog-box" id="mBlogBox" style="display:none;">
+        <strong>📝 카카오 블로그 후기 핵심 요약</strong>
+        <p id="mBlogSummary"></p>
+        <div id="mNoodleBlogWrap" class="blog-sub" style="display:none;">
+          <strong>🍜 국수집 후기 요약</strong>
+          <p id="mNoodleBlogSummary"></p>
+        </div>
+        <div id="mBlogLinksWrap" class="blog-sub" style="display:none;">
+          <strong>🔗 후기 블로그 직접 살펴보기</strong>
+          <div class="blog-links" id="mBlogLinks"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a id="mPlaceLink" class="map-btn" target="_blank" rel="noopener noreferrer">🗺️ 장소 지도</a>
+        <a id="mFoodLink" class="map-btn sub" target="_blank" rel="noopener noreferrer">🍜 국수집 지도</a>
+        <a id="mSiteLink" class="map-btn site" target="_blank" rel="noopener noreferrer">🌐 공식 누리집</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="extraModalBackdrop" onclick="closeExtraModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <div class="badges" id="emBadges"></div>
+          <h2 id="emTitle" style="font-size:1.3rem;"></h2>
+          <div id="emMeta" class="spot-drive" style="margin-top:4px; margin-bottom:0;"></div>
+        </div>
+        <button class="close-btn" onclick="closeExtraModal()">✕</button>
+      </div>
+      <div id="emBody"></div>
+      <div class="blog-box" id="emBlogBox" style="display:none; margin-bottom:0;">
+        <strong>📝 블로그 후기 · 노하우 핵심 요약</strong>
+        <p id="emBlogSummary"></p>
+        <div id="emBlogLinksWrap" class="blog-sub" style="display:none;">
+          <strong>🔗 참고 블로그 직접 살펴보기</strong>
+          <div class="blog-links" id="emBlogLinks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="ckBackdrop" onclick="closeChecklist()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 style="font-size:1.25rem;">📋 주말 나들이 필수 준비물 팩</h2>
+        <button class="close-btn" onclick="closeChecklist()">✕</button>
+      </div>
+      <div class="detail-box">
+        <strong>👧 은우(7세)</strong>
+        <label class="check-label"><input type="checkbox"> 얇은 바람막이 겉옷</label>
+        <label class="check-label"><input type="checkbox"> 개인 텀블러·물병</label>
+        <label class="check-label"><input type="checkbox"> 편한 운동화·여벌 양말</label>
+      </div>
+      <div class="detail-box">
+        <strong>👦 우준(3세)</strong>
+        <label class="check-label"><input type="checkbox"> 휴대용 경량 유모차</label>
+        <label class="check-label"><input type="checkbox"> 국수용 실리콘 가위</label>
+        <label class="check-label"><input type="checkbox"> 기저귀 4~5개·물티슈·여벌 옷</label>
+      </div>
+      <div class="detail-box" style="margin-bottom:0;">
+        <strong>👨👩👧👦 가족 공통</strong>
+        <label class="check-label"><input type="checkbox"> 피크닉 돗자리·무릎담요</label>
+        <label class="check-label"><input type="checkbox"> 비상 상비약(밴드·연고)</label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const spots = [{"type": "outing", "day": "sat", "driveMin": 51, "badgeType": "🌳 나들이 1", "badgeDay": "🌧️ 토요일 실내", "title": "국립과천과학관", "drive": "🚗 자차 약 51분 (44.3km · 과천시 상하벌로)", "summary": "비 오는 주말에도 100% 실내에서 하루 종일 쾌적하게 즐길 수 있는 대형 국립 과학관으로, 웅장한 공룡 화석과 예약제 유아체험관이 큰 인기입니다.", "girl": "은우 취향을 저격하는 2층 자연사관의 거대 공룡 화석 및 1층 첨단기술관의 반짝이는 로봇·우주 SF 전시 관람", "boy": "우준이를 위한 미취학 전용 1층 유아체험관(36개월 미만 영유아 놀이터 별도 구비, 이용일 3일 전 밤 9시 온라인 사전예약 필수, 무료)", "tip": "본관 1층 안내데스크에서 신분증 제시 후 유모차 무료 대여가 가능하며, 유아체험관 바로 옆 수유실(전자레인지·기저귀교환대 구비) 및 과학카페를 이용할 수 있습니다.", "parking": "중앙·동·서 주차장(총 1,112대) 기본 2시간 3,000원, 이후 30분당 500원(일 최대 10,000원). 다자녀·친환경차 감면 가능하며 유모차 하차 시 동주차장 쪽 진입이 수월합니다.", "noodleTag": "🍜 과천 한성칼국수", "noodleName": "🍜 연계 국수집: 과천 한성칼국수 (차로 약 9분)", "noodleDesc": "한성칼국수(과천시 중앙로 525, 선바위역 인근). 자극 없이 깊고 순한 사골·한우 양지 육수 칼국수(12,000원~13,000원)와 담백한 접시만두를 갖추고 있으며, 전담 주차 안내원과 넓은 전용 주차장, 아기의자를 완비했습니다.", "placeQuery": "국립과천과학관", "foodQuery": "과천 한성칼국수", "siteUrl": "https://www.sciencecenter.go.kr/gnsm/exhibit/child", "kakaoPlaceUrl": "http://place.map.kakao.com/11374610", "placeAddress": "경기 과천시 상하벌로 110", "placePhone": "02-3677-1500", "kakaoFoodUrl": "http://place.map.kakao.com/15103107", "foodAddress": "경기 과천시 중앙로 525", "foodPhone": "02-502-7577", "blogLinks": [{"title": "국립과천과학관 예약 방법, 유아체험관과 주차·휴관일 아이랑 가기....", "url": "https://blog.naver.com/bodybalance78/224495170012", "source": "Jessica Secret · 2026-11-28"}, {"title": "[25개월 아기와 나들이] 국립과천과학관 내돈내산 방문기! 야외 공룡....", "url": "https://blog.naver.com/minibean1004/224419859451", "source": "온자매네 · 2026-09-22"}, {"title": "국립과천과학관 유아체험관 아기랑 다녀온 후기 주차 예약 팁", "url": "https://blog.naver.com/karina_1026/224474849777", "source": "우주코코볼 · 2026-11-12"}, {"title": "[맛집] [아기랑 맛집]과천 한성칼국수 후기 및 추천 | 주차정보, 메뉴| 서울....", "url": "https://blog.naver.com/jimni_daily/224419839492", "source": "짐니네 Archive · 2026-09-22"}], "blogSummary": "워낙 규모가 방대해 유모차가 필수이며, 동선 내 엘리베이터가 잘 갖춰져 있어 비 오는 날 이동하기 편합니다. 유아체험관은 3일 전 예약 경쟁이 치열하지만 36개월 미만 전용 공간이 따로 있어 어린 아기 동반 부모들의 만족도가 매우 높습니다.", "noodleBlogSummary": "주차 관리원이 상주하는 넉넉한 전용 주차장과 아기의자가 구비되어 있어 아이 동반 방문이 수월합니다. 자극 없는 담백한 한우 사골 국물 칼국수와 부드러운 만두는 어린아이들도 거부감 없이 잘 먹습니다."}, {"type": "outing", "day": "sun", "driveMin": 34, "badgeType": "🌳 나들이 2", "badgeDay": "🌧️ 일요일 온실", "title": "화성 우리꽃식물원", "drive": "🚗 자차 약 34분 (26.7km · 화성시 만세구)", "summary": "한옥 형태의 대형 유리온실 '사계절관'에서 궂은 날씨에도 비를 피해 우리나라 석산과 1,100여 종의 사계절 식물을 쾌적하게 만날 수 있는 식물원입니다.", "girl": "은우 눈길을 사로잡는 사계절관 온실 바위산 폭포와 알록달록한 계절 식물, 파리지옥 등 이색 식물 탐색", "boy": "단차 없는 온실 데크길을 따라 우준이 유모차로 즐기는 따뜻하고 여유로운 산책(화성시민 할인 적용, 영유아 무료)", "tip": "자체 유모차 대여 서비스가 없으므로 개인 유모차를 필수로 지참해야 하며, 온실 내에는 화장실이나 기저귀 교환대가 마땅치 않으므로 매표소 인근 편의시설을 미리 이용하세요.", "parking": "매표소 바로 앞 전용 야외 주차장을 전면 무료로 여유롭게 이용할 수 있습니다.", "noodleTag": "🍜 제담칼국수 향남점", "noodleName": "🍜 연계 국수집: 제담칼국수 향남점 (차로 약 6분)", "noodleDesc": "제담칼국수 향남점(화성시 만세구 향남읍 평6길 10, 2층). 통오징어와 조개가 푸짐하게 들어간 맵지 않고 시원한 해물칼국수와 수제비, 파전 메뉴를 운영하며, 건물 앞 전용 주차공간과 아기의자를 구비했습니다.", "placeQuery": "우리꽃식물원", "foodQuery": "제담칼국수 향남점", "siteUrl": "https://botanic.hscity.go.kr/botanic/intro/price.jsp", "kakaoPlaceUrl": "http://place.map.kakao.com/11487287", "placeAddress": "경기 화성시 만세구 팔탄면 3.1만세로 777-17", "placePhone": "031-5189-6160", "kakaoFoodUrl": "http://place.map.kakao.com/1277961325", "foodAddress": "경기 화성시 만세구 향남읍 평6길 10", "foodPhone": "031-352-0024", "blogLinks": [{"title": "화성시 우리꽃 식물원 방문후기｜아이와 가기 좋은 화성 나들이", "url": "https://blog.naver.com/dmswls673/224419210492", "source": "˚୨୧⋆｡은땅이네 놀러와˚ ༘♡ ⋆｡˚ · 2026-09-21"}, {"title": "아이와 가는 화성 당일치기 가족여행 코스 (융건릉 · 공룡알 화석산....", "url": "https://blog.naver.com/ckm22c/224491024300", "source": "Travel / Welding / News · 2026-11-25"}, {"title": "화성 우리꽃식물원 후기｜24개월 아기랑 갔다가 땀으로 끝난 여름 나들이", "url": "https://blog.naver.com/covo135/224391350216", "source": "育兒日常_육아일상 · 2026-08-26"}, {"title": "[맛집] 향남 점심 칼국수 제담칼국수 향남점 후기", "url": "https://blog.naver.com/240624-/224418325229", "source": "가을겨울 · 2026-09-21"}], "blogSummary": "한옥 유리온실 사계절관 내부는 휠체어와 유모차 이동 동선 표지가 잘 되어 있어 덜컹거림 없이 관람하기 좋습니다. 현장 유모차 대여는 불가하므로 개인 유모차를 챙겨야 하며, 비 오는 날 온실 특유의 아늑한 분위기를 누릴 수 있습니다.", "noodleBlogSummary": "식당 앞 주차공간이 넉넉하고 매장 내 아기의자가 넉넉히 비치되어 있어 영유아 동반 가족 외식으로 제격입니다. 맑고 시원한 해물 베이스 육수로 아이와 함께 부담 없이 나눠 먹기 좋습니다."}, {"type": "outing", "day": "sat", "driveMin": 33, "badgeType": "🌳 나들이 3", "badgeDay": "🌧️ 토요일 온실", "title": "수원 일월수목원", "drive": "🚗 자차 약 33분 (18.2km · 수원시 장안구)", "summary": "전 구간 단차 없는 무장애(BF) 설계로 조성된 대형 실내 전시온실에서 사막·지중해 식물을 날씨 걱정 없이 쾌적하게 둘러볼 수 있는 도심형 수목원입니다.", "girl": "은우가 호기심 가득 관찰하는 온실 속 이색 선인장, 올리브나무, 바나나나무 및 실내 수로의 물고기 구경", "boy": "턱이 없어 유모차가 부드럽게 굴러가는 전시온실 평탄 데크길에서 우준이와 편안한 실내 유모차 산책(만 6세 이하 무료)", "tip": "방문자센터 1층에 쾌적한 에어컨·난방 완비 수유실, 기저귀교환대, 유아차 대여소(신분증 지참)가 잘 갖춰져 있어 어린 아기 동반에 최적화되어 있습니다.", "parking": "수목원 전용 주차장 완비(3시간 이내 2,000원, 3~6시간 3,000원, 다자녀·경차 50% 할인). 만차 시 도보 거리 일월공원 공영주차장 활용 권장.", "noodleTag": "🍜 다선칼국수 본점", "noodleName": "🍜 연계 국수집: 다선칼국수 본점 (차로 약 14분)", "noodleDesc": "다선칼국수 본점(수원시 팔달구 향교로 48). 슴슴하고 자극 없는 맑은 국물의 바지락칼국수와 보리밥, 촉촉한 보쌈 수육을 선보이나 전용 주차장과 아기의자가 없으므로 인근 유료주차장(대주파크빌 등) 이용 및 휴대용 부스터 준비가 권장됩니다.", "placeQuery": "일월수목원", "foodQuery": "수원역 다선칼국수 본점", "siteUrl": "https://www.suwon.go.kr/culture/index.do", "kakaoPlaceUrl": "http://place.map.kakao.com/380088639", "placeAddress": "경기 수원시 장안구 일월로 61", "placePhone": "031-369-2380", "kakaoFoodUrl": "http://place.map.kakao.com/319148235", "foodAddress": "경기 수원시 팔달구 향교로 48", "foodPhone": "031-253-7788", "blogLinks": [{"title": "[수원] 일월수목원 - 방문 후기 (with. 5개월 아기와 가을외출 / 유모차....", "url": "https://blog.naver.com/rizzo_1111/224495224572", "source": "리쪼 當_當 · 2026-11-27"}, {"title": "서울근교 아기와 가볼만한곳 | 수원 일월수목원 6개월 아기 유모차 ....", "url": "https://blog.naver.com/sse_ull/224442645592", "source": "뜌비의 하루 · 2026-10-15"}, {"title": "수원 일월수목원 아기랑 가을 나들이 후기 | 주차, 야간개장, 카페, 부현갈비", "url": "https://blog.naver.com/momoe3723/224425819677", "source": "버터레몬의 심플라이프 · 2026-09-29"}, {"title": "[맛집] [수원 매산동] 수원역 맛집 다선칼국수 본점 주말방문 후기, 칼국수....", "url": "https://blog.naver.com/suwon1002/224488241215", "source": "좌충우돌 거니네 · 2026-11-23"}], "blogSummary": "전시온실뿐 아니라 야외 산책로까지 완만한 평지와 데크로 이어져 유모차가 전혀 덜컹거리지 않고 부드럽게 밀립니다. 방문자센터 1층 수유실 환경이 청결하고 유아차 대여도 수월해 돌 전후 아기와 방문하기에 손꼽히는 명소입니다.", "noodleBlogSummary": "맑고 개운한 바지락칼국수와 담백한 수육 조합으로 온 가족 식사에 알맞으나, 매장 내 아기의자와 전용 주차가 지원되지 않아 카시트/유모차 휴대나 사전 확인이 필요합니다."}, {"type": "festival", "day": "sun", "driveMin": 34, "badgeType": "🎉 전시 1", "badgeDay": "⏰ 12.06 마감", "title": "수원박물관 특별기획전", "drive": "🚗 자차 약 34분 (16.5km · 수원시 영통구)", "summary": "12월 6일(일)까지 펼쳐지는 특별기획전 <개인 소장에서 공공 유산으로 – 근당 양택동>과 1층 어린이체험실을 여유롭게 관람할 수 있는 영통 도심 속 역사문화 공간입니다.", "girl": "은우 눈높이에 맞춘 1층 어린이체험실(탁본 체험·퍼즐·미디어 인터랙티브 놀이) 및 역사실 속 옛 수원 거리 모형 감상", "boy": "1층 안내데스크 유모차 무료 대여 및 전 층 엘리베이터 완비로 우준이 유모차 이동에 무리가 없는 무장애 관람(12세 이하 어린이 무료)", "tip": "2층에 수유실 및 기저귀교환대가 마련되어 있으며, 1층 어린이체험실은 현장 접수로 붐빔 없이 여유롭게 체험할 수 있습니다(월요일 정기휴무).", "parking": "박물관 앞 지상 전용 주차장을 무료로 이용할 수 있으며, 주차선이 쾌적하고 전기차 충전 구역도 지원됩니다.", "noodleTag": "🍜 효자면 수원광교본점", "noodleName": "🍜 연계 국수집: 효자면 수원광교본점 (차로 약 8분)", "noodleDesc": "효자면 수원광교본점(수원시 영통구 센트럴파크로127번길 80-2). 들깨와 계란을 듬뿍 풀어 고소하고 부드러운 자극 없는 효자면 칼국수와 수제 돈까스(일일 한정), 유아의자·유아식기를 완비했습니다(매장 앞 무료 주차 가능).", "placeQuery": "수원박물관", "foodQuery": "효자면 수원광교본점", "siteUrl": "https://smuseum.suwon.go.kr/sw/menu/baseView?menuLevel=1&menuNo=12", "kakaoPlaceUrl": "http://place.map.kakao.com/7958133", "placeAddress": "경기 수원시 영통구 창룡대로 265", "placePhone": "031-5191-4150", "kakaoFoodUrl": "http://place.map.kakao.com/1754984212", "foodAddress": "경기 수원시 영통구 센트럴파크로127번길 80-2", "foodPhone": "0502-5551-0619", "blogLinks": [{"title": "초등 3·4학년 사회 체험학습 수원 코스 | 수원화성 + 국립지도박물관....", "url": "https://blog.naver.com/lucete_stella/224489420749", "source": "오늘두잉 · 2026-11-24"}, {"title": "수원 나들이 \"추운 날 어디로\" 요금·주차까지 정리", "url": "https://blog.naver.com/checkcheck100/224502164643", "source": "체크지기의 알뜰한 여행노트 · 2026-12-03"}, {"title": "수원 용인 12월 아이들과 실내 갈만한곳 수원박물관 방문후기", "url": "https://blog.naver.com/rackmaster/224498722950", "source": "다둥이아빠 최선수 생존기 · 2026-12-01"}, {"title": "[맛집] 광교 맛집 효자면 수원광교본점, 진한 효자면 칼국수부터 얼큰한 장....", "url": "https://blog.naver.com/yonikiki272/224490568640", "source": "리본의 TRIP ARCHIVE · 2026-11-24"}], "blogSummary": "주차장이 무료이며 1층 어린이체험실은 아기자기한 교구와 미디어 체험이 마련되어 있어 미취학 유아들이 한두 시간 집중해 놀기 좋습니다. 박물관 동선이 넓고 엘리베이터가 잘 연결되어 유모차로 특별전까지 조용하게 관람하기에 쾌적합니다.", "noodleBlogSummary": "매장 바로 앞 주차공간과 유아의자, 아이 전용 식기가 완비되어 있어 가족 외식하기 매우 편리합니다. 맵지 않고 부드러운 들깨 계란 칼국수와 바삭한 수제 돈까스는 아이들이 특히 좋아하는 인기 메뉴입니다."}, {"type": "festival", "day": "sat", "driveMin": 33, "badgeType": "🎉 전시 2", "badgeDay": "🌧️ 토요일 실내", "title": "수원화성박물관 특별기획전시", "drive": "🚗 자차 약 33분 (15.3km · 수원시 팔달구)", "summary": "12월 13일까지 진행되는 특별기획전시 <백성과 함께 이룬 만년대업, 수원화성>과 알찬 1층 어린이체험실을 날씨와 무관하게 둘러볼 수 있는 실내 박물관입니다.", "girl": "은우를 위한 거중기·녹로 모형 조작, 수원화성 축성 블록 쌓기 등 8가지 참여형 활동이 있는 1층 어린이체험실(당일 현장/사전 확인)", "boy": "1층 인포메이션 유아차 무료 대여 및 휠체어 경사로를 통한 우준이 맞춤형 실내 관람(12세 이하 영유아 관람료 무료)", "tip": "1층 로비 수유실 내 기저귀교환대와 정수기 등이 완비되어 있으며, 일반 화장실에도 영유아 거치대가 설치되어 있어 편안하게 케어할 수 있습니다.", "parking": "박물관 전용 주차장(최초 60분 무료, 이후 10분당 300원, 1일 최대 7,000원) 이용. 주말 정오 무렵에는 만차가 될 수 있어 오전 방문이 좋습니다.", "noodleTag": "🍜 영통백합칼국수 광교점", "noodleName": "🍜 연계 국수집: 영통백합칼국수 광교점 (차로 약 16분)", "noodleDesc": "영통백합칼국수 광교점(수원시 영통구 광교호수공원로 80, 앨리웨이 2층). 살아있는 싱싱한 백합 조개로 우려낸 맑고 시원한 육수의 백합칼국수와 와규 샤브샤브, 미나리 계란죽을 판매하며, 앨리웨이 무료 주차(최대 4시간)와 아기의자·유아식기를 완비했습니다.", "placeQuery": "수원화성박물관", "foodQuery": "영통백합칼국수 광교점", "siteUrl": "https://www.swcf.or.kr/?p=69", "kakaoPlaceUrl": "http://place.map.kakao.com/12027576", "placeAddress": "경기 수원시 팔달구 창룡대로 21", "placePhone": "031-5191-4242", "kakaoFoodUrl": "http://place.map.kakao.com/1641303184", "foodAddress": "경기 수원시 영통구 광교호수공원로 80", "foodPhone": "031-217-8324", "blogLinks": [{"title": "초등 3·4학년 사회 체험학습 수원 코스 | 수원화성 + 국립지도박물관....", "url": "https://blog.naver.com/lucete_stella/224489420749", "source": "오늘두잉 · 2026-11-24"}, {"title": "수원 화성행궁 입장료·주차요금·11월 운영시간 총정리｜정조의 궁....", "url": "https://blog.naver.com/tmdgus9516/224488042097", "source": "요모조모 살아보기 · 2026-11-23"}, {"title": "수원 행궁동 가볼만한곳, 수원화성박물관 주차·입장료·전시 후기", "url": "https://blog.naver.com/sunhay1004/224435284079", "source": "오씨 블러그:) · 2026-10-12"}, {"title": "[맛집] 광교호수공원 맛집 영통백합칼국수 광교점 | 백합탕샤브샤브 파전 ....", "url": "https://blog.naver.com/susune0601/224478707865", "source": "susune daily · 2026-11-16"}], "blogSummary": "12세 이하 무료입장에 최초 1시간 무료 주차가 지원되어 가성비 높은 실내 나들이 코스입니다. 1층 어린이체험실의 거중기 원리 체험과 색칠 놀이가 알차며, 건물 전체가 평탄해 유아차로 돌아보기 무척 편리합니다.", "noodleBlogSummary": "앨리웨이 건물 내 넉넉한 주차(최대 4시간 무료)와 넉넉한 아기의자, 유아 식기가 완비되어 아기 동반 가족 손님이 매우 많습니다. 백합 조개의 맑고 깊은 국물에 칼국수와 부드러운 계란죽을 만들어 먹일 수 있어 아이 식사로 안성맞춤입니다."}, {"type": "festival", "day": "sun", "driveMin": 89, "badgeType": "🎉 전시 3", "badgeDay": "🆕 11.27 개막", "title": "국립중앙박물관 특별전 모던 아트의 탄생", "drive": "🚗 자차 약 89분 (47.9km · 서울 용산구)", "summary": "11월 27일 개막한 화제의 특별전 《모던 아트의 탄생》과 국립 어린이박물관, 광활한 상설전시실을 비 오는 날 풀코스로 누릴 수 있는 국가대표 복합 문화공간입니다.", "girl": "은우와 사전 예약으로 방문하는 어린이박물관의 다채로운 인터랙티브 체험 및 특별전 명화 속 빛과 색감 탐색", "boy": "상설전시관 1층 안내데스크 유모차 무료 대여 및 넓고 쾌적한 무장애 복도를 따라 우준이와 함께하는 실내 유모차 투어(상설관 무료)", "tip": "상설전시실 1층 문화상품점 맞은편 수유실(전자레인지·수유쿠션 구비) 및 모든 층 화장실 기저귀교환대를 이용할 수 있으며, 이촌역 2번 출구 박물관나들길 지하 연결통로로 비를 전혀 맞지 않고 이동 가능합니다.", "parking": "옥내외 대형 주차장 완비(기본 60분 1,000원, 초과 10분당 500원, 일 최대 30,000원). 두 자녀 다자녀 카드 소지 시 30%, 세 자녀 50% 주차 감면 적용.", "noodleTag": "🍜 차이옌 이촌점", "noodleName": "🍜 연계 국수집: 차이옌 이촌점 (차로 약 7분)", "noodleDesc": "차이옌(서울 용산구 이촌로88길 8, 이촌역 인근). 매장 앞 편리한 발렛파킹(3,000원)을 지원하며, 맵지 않은 부드러운 유니짜장면, 삼선우동, 게살볶음밥과 아기의자·뽀로로 유아 식기를 갖춰 아이 동반 가족 식사로 쾌적합니다.", "placeQuery": "국립중앙박물관", "foodQuery": "이촌역 차이옌", "siteUrl": "https://nol.yanolja.com/ticket/products/26000891", "kakaoPlaceUrl": "http://place.map.kakao.com/8830150", "placeAddress": "서울 용산구 서빙고로 137", "placePhone": "02-2077-9000", "kakaoFoodUrl": "http://place.map.kakao.com/19711157", "foodAddress": "서울 용산구 이촌로88길 8", "foodPhone": "02-792-0872", "blogLinks": [{"title": "국립중앙박물관 완벽 가이드: 지하철 연결통로, 휴무일, 필수 유물....", "url": "https://blog.naver.com/blood_g2/224438893470", "source": "유용한 일상 랩 · 2026-10-12"}, {"title": "국립중앙박물관 초등 성인 도슨트투어 예약후기 | 주차 꿀팁 실내데....", "url": "https://blog.naver.com/imawriterr/224500407261", "source": "WRITER의 하루 : 감성 • 신혼 • 라이프 ˚₊·♡ · 2026-12-01"}, {"title": "나의 버킷리스트 성공 국립중앙박물관 후기 | 주차, 꿀팁, 스압주의", "url": "https://blog.naver.com/megii__s2/224474248375", "source": "Tu vida va a dar flores : 네 삶은 꽃 필거야 · 2026-11-12"}, {"title": "[맛집] 용산 탈모관리 산후탈모 두피관리 리치앤영 찐추천 후기", "url": "https://blog.naver.com/p3294/224180583666", "source": "choilog · 2026-02-11"}], "blogSummary": "전시관 사이 복도가 광활하고 턱이 없어 비 오는 날에도 쾌적하게 유모차를 밀며 관람할 수 있습니다. 어린이박물관은 14일 전 사전 예약이 필수이며, 상설전시관 1층 수유실 관리가 깨끗해 어린 월령 아기 케어에 부족함이 없습니다.", "noodleBlogSummary": "박물관 인근에서 드물게 발렛 주차가 가능해 주차 스트레스가 없고 회전율이 빠릅니다. 아기의자와 뽀로로 식판을 챙겨주며, 자극적이지 않고 달콤한 유니짜장과 볶음밥이 있어 아이들이 남김없이 잘 먹습니다."}];
+    const homePlays = [{"title": "종이컵 빗소리 실로폰 & 리듬 놀이", "prep": "종이컵 6개, 물, 식용색소(선택), 나무젓가락 2개", "girl": "은우가 종이컵에 물 높이를 다르게 담아 도레미 음계를 맞추고 동요를 연주해 봅니다.", "boy": "우준이가 나무젓가락으로 컵을 톡톡 두드리며 소리의 크기와 높낮이를 탐색합니다.", "tip": "거실 매트 위에 넓은 쟁반을 깔고 종이컵을 배치하면 물이 튀어도 마른 수건 한 장으로 즉시 정리되며, 젓가락 끝으로 컵을 톡톡 치는 놀이라 층간소음이 전혀 발생하지 않습니다.", "blogLinks": [{"title": "12~24개월 아기 놀이 100가지, 두 돌 전 월령별 발달놀이 모음집", "url": "https://blog.naver.com/rhrhkdvy0404/224503189871", "source": "실버맘 육아정보& 육아템 추천 · 2026-12-04"}, {"title": "비 오는 날 아이와 뭐 하지? 그림책 10권, 집에서 하는 독후놀이 10가지 추천", "url": "https://blog.naver.com/knowledgelupin/224395391129", "source": "콩닥쓰 이슈 제테크 · 2026-08-30"}], "blogSummary": "비싼 교구 없이도 종이컵 물 높이에 따른 음계 변화를 직관적으로 체험할 수 있어 유아들의 집중도가 뛰어납니다. 쟁반 위에서 진행하면 물 쏟김 걱정 없이 안전하고 깔끔하게 뒷정리가 가능합니다."}, {"title": "거실 테이프 도로 & 주차 미션", "prep": "종이 마스킹테이프, 장난감 자동차, 빈 종이컵(터널/표지판)", "girl": "은우가 번호가 적힌 주차 구역을 만들고 장난감 자동차를 순서대로 주차합니다.", "boy": "우준이가 테이프 도로 위를 기어가거나 자동차를 밀며 대근육 협응력을 기릅니다.", "tip": "온돌 바닥에 장시간 부착 시 점착제가 녹아 끈적임이 남을 수 있으므로 놀이가 끝난 직후 떼어내고, 기어 다니는 우준이 동선과 자동차 굴림 시 소음 방지를 위해 두꺼운 폴더매트 위에 붙여주세요.", "blogLinks": [{"title": "집콕 가정보육 구원투수! 아이집 자동차 도로 교통놀이 테이프 솔직 후기 (놀이법 & 바닥 끈적이 제거 팁)", "url": "https://blog.naver.com/kbk1596/224457583960", "source": "애드머니나나 · 2026-10-29"}, {"title": "겨울 베란다 아이 놀이방 추위 걱정 끝 가카 자동차 도로놀이 러그 카페트 내돈내산 후기", "url": "https://blog.naver.com/hamsmom-/224469122683", "source": "하유리네 힘콩육아 · 2026-11-08"}], "blogSummary": "종이 마스킹테이프를 활용하면 거실을 순식간에 도로와 주차장으로 변신시켜 아이들의 공간 인지력과 분류 개념을 키워줍니다. 바닥 접착 자국을 방지하려면 온돌 난방 상태에서 오래 두지 말고 당일 놀이 후 바로 떼어내는 것이 핵심 팁입니다."}, {"title": "이불 동굴 캠핑 & 손전등 그림자극", "prep": "큰 이불, 의자 2개, 스마트폰 손전등, 동물 인형", "girl": "은우가 동물 인형으로 동굴 속 그림자 이야기를 만들고 대사를 직접 연출합니다.", "boy": "우준이가 아늑한 이불 텐트 안에서 커다란 그림자가 움직이는 모습을 관찰합니다.", "tip": "식탁 의자나 소파 사이에 큰 이불을 덮고 바닥에는 도톰한 요나 놀이매트를 깔아 층간소음과 쿠션감을 확보하고, 스마트폰 플래시 불빛이 아이들 눈에 직접 닿지 않도록 벽면이나 천장을 향하게 고정하세요.", "blogLinks": [{"title": "아이랑 집에서 놀기 유아 실내놀이 아이디어 준비물 없이 하는 놀이부터 층간소음 걱정 없는 몸놀이까지", "url": "https://blog.naver.com/qhfka4785/224466643221", "source": "오늘하루즐겁게 · 2026-11-06"}, {"title": "심플룸 인디언 아기 텐트 놀이텐트 쌍둥이 아빠 후기", "url": "https://blog.naver.com/tech_researcher_log/224409970610", "source": "꿀팁스쿨 · 2026-09-13"}], "blogSummary": "의자와 이불만으로 비밀기지를 만들어 손전등을 비춰주면 평소 읽던 인형극이나 그림책도 완전히 새로운 모험으로 변합니다. 뛰지 않고 아늑한 공간 안에서 대화와 그림자놀이에 몰입하므로 층간소음 없이 비 오는 날 차분하게 놀아주기 좋습니다."}];
+    const kidsMeals = [{"title": "맑은 소고기 무 떡만둣국", "meta": "⏱️ 20분 · 소고기 양지, 무, 떡국떡, 아기용 물만두, 국간장, 참기름, 달걀지단", "recipe": "1. 냄비에 참기름 1작은술을 두르고 소고기 양지와 얇게 나박 썬 무를 중약불에서 달달 볶아줍니다. 2. 고기 핏기가 가시면 물(또는 멸치다시마 육수) 600ml를 붓고 무가 부드럽게 익을 때까지 10분간 푹 끓여줍니다. 3. 찬물에 헹군 떡국떡과 아기용 물만두를 넣고 떡이 위로 동동 떠오를 때까지 한소끔 끓입니다. 4. 국간장 1작은술로 은은하게 밑간하고(후추·대파 생략), 채 썬 노란 달걀지단을 고명으로 얹어 완성합니다.", "tip": "후추와 알싸한 대파를 완전히 배제하고 푹 익은 무에서 우러나온 시원한 천연 단맛을 살리면 은우는 물론 돌 전후 우준이도 만두소를 으깨어 부드럽게 먹기 좋습니다.", "blogLinks": [{"title": "[원팬 요리] 냄비 하나로 끝내는 소고기 떡만둣국 레시피 건강한 집밥 만들기⁠", "url": "https://blog.naver.com/wsh0609/224301981290", "source": "K-주부 새싹우 공간 · 2026-05-31"}, {"title": "분말형과진참치액스틱형 간편한 국물 육수내기, 두부조림 레시피 소고기 미역국 떡만둣국 아이반찬 만들기", "url": "https://blog.naver.com/lemontree1116/224066713232", "source": "레몬트리1116 · 2025-11-06"}], "blogSummary": "참기름에 볶은 소고기와 푹 익힌 무 베이스 국물은 조미료 없이도 깊고 시원한 맛을 냅니다. 만두와 떡이 들어가 한 그릇으로 탄수화물과 단백질을 고르게 섭취할 수 있어 바쁜 주말 원팬 메뉴로 호응이 높습니다."}, {"title": "치즈 감자채전 & 햄야채 주먹밥", "meta": "⏱️ 20분 · 감자 2개, 모짜렐라 치즈, 감자전분, 소금, 밥, 다진 당근·애호박·햄", "recipe": "1. 껍질을 벗긴 감자를 최대한 가늘게 채 썰어 찬물에 한 번 헹궈 전분기를 살짝 뺀 뒤 물기를 꼭 짭니다. 2. 볼에 채 썬 감자, 감자전분 1큰술, 소금 한 꼬집을 넣고 고루 버무립니다. 3. 약불로 달군 팬에 식용유를 두르고 반죽을 손바닥 크기로 얇게 펼쳐 가장자리가 바삭해질 때까지 노릇하게 굽습니다. 4. 한쪽 면에 모짜렐라 치즈를 얹고 반으로 접어 누룽지처럼 치즈를 녹여냅니다. 5. 잘게 다져 볶은 당근·애호박과 데친 햄을 따뜻한 밥, 참기름과 버무려 한입 크기로 둥글게 뭉쳐 곁들입니다.", "tip": "전을 크게 부치기보다 아이 손바닥 크기로 작게 부치면 기름이 겉면에 골고루 닿아 바삭함이 살아나고, 우준이가 손으로 집어 먹기(핑거푸드)에 알맞습니다.", "blogLinks": [{"title": "대파 향 솔솔 바삭한 치즈 감자전 레시피 감자채전 만들기", "url": "https://blog.naver.com/mj_hudadak/224452228857", "source": "MJ의후다닥레시피~♥ · 2026-10-24"}, {"title": "치즈 감자전 레시피 감자채전 만들기", "url": "https://blog.naver.com/kimhy004/224428444152", "source": "들꽃향기 건강 밥상 · 2026-10-01"}], "blogSummary": "감자를 얇게 채 썰어 부치면 감자튀김처럼 바삭하고 고소해 채소를 꺼리는 아이들도 간식처럼 집어 먹습니다. 모짜렐라 치즈를 넣고 반으로 접어 치즈 누룽지를 만들어주면 맵지 않으면서도 감칠맛이 폭발합니다."}, {"title": "순한 버터간장 닭안심 계란덮밥", "meta": "⏱️ 15분 · 닭안심, 버터 1조각, 진간장 1.5큰술, 올리고당 1큰술, 달걀 2개, 밥", "recipe": "1. 부드러운 닭안심의 힘줄을 제거하고 아이들이 한입에 먹기 좋은 1.5cm 크기로 깍둑썰기합니다. 2. 팬에 버터 반 조각(약 10g)을 녹이고 다진 양파와 닭안심을 넣어 중불에서 겉면을 하얗게 익힙니다. 3. 진간장 1.5큰술, 올리고당 1큰술, 물 3큰술을 넣고 약불에서 자작하게 조려 윤기를 냅니다. 4. 다른 팬에 달걀 2알을 풀어 우유 1큰술을 섞은 뒤 약불에서 몽글몽글하고 촉촉한 스크램블을 만듭니다. 5. 그릇에 따뜻한 밥을 담고 달콤짭짤한 닭안심 조림과 촉촉한 스크램블을 반씩 가지런히 올려줍니다.", "tip": "퍽퍽하지 않은 닭안심 부위를 사용하고 양파의 단맛과 버터 풍미를 입혀 질기지 않으므로 어린 우준이도 밥과 함께 쓱쓱 비벼 씹기 편안합니다.", "blogLinks": [{"title": "닭다리살덮밥 레시피｜간장양념 치킨계란덮밥 만들기", "url": "https://blog.naver.com/jante11/224487550556", "source": "보하의 다정한 한 끼 · 2026-11-23"}, {"title": "닭고기 카레 덮밥 레시피 치킨카레 만들기 닭안심 요리", "url": "https://blog.naver.com/danaseo87/224400808105", "source": "쉽고 맛있는 홈쿡레시피 · 2026-09-04"}], "blogSummary": "버터와 양파 캐러멜라이징으로 잡내를 잡고 간장·올리고당의 부드러운 단짠 소스로 조려내 실패가 없는 레시피입니다. 촉촉하게 익혀낸 달걀 스크램블과 함께 비벼주면 닭고기가 퍽퍽하지 않아 아이들이 한 그릇을 뚝딱 비웁니다."}, {"title": "멸치육수 부드러운 계란칼국수", "meta": "⏱️ 15분 · 칼국수 생면, 멸치다시마육수, 애호박, 당근, 달걀 1개, 국간장", "recipe": "1. 냄비에 멸치다시마 육수 700ml를 붓고 가늘게 채 썬 애호박과 당근을 넣어 먼저 끓입니다. 2. 칼국수 생면은 찬물에 가볍게 흔들어 표면의 덧가루(전분)를 털어낸 후 끓는 육수에 넣습니다. 3. 면이 서로 눋지 않게 저어가며 4~5분간 끓이고, 국간장 1작은술로 순하게 간을 맞춥니다. 4. 불을 끄기 직전 곱게 푼 달걀 1알을 냄비 가장자리로 둥글게 두르고 10초간 그대로 두어 부드럽게 몽글거리면 김가루를 살짝 올려 마무리합니다.", "tip": "생면의 덧가루를 털어내고 넣어야 국물이 텁텁하게 탁해지지 않으며, 달걀물을 부은 뒤 마구 젓지 않아야 달걀이 부드러운 순두부처럼 몽글몽글 살아납니다.", "blogLinks": [{"title": "잔치국수 황금레시피, 멸치육수부터 양념장까지 맛있게 만드는 법", "url": "https://blog.naver.com/eccccc1115/224498843843", "source": "오렌지펭귄 · 2026-11-30"}, {"title": "들깨 칼국수 면 요리 전주식 계란 칼국수 레시피 육수 만들기", "url": "https://blog.naver.com/hyungdriver/224411570881", "source": "요리하는여행바라기 · 2026-09-14"}], "blogSummary": "칼국수 면을 털어 맑게 끓이다가 마지막에 달걀물을 풀어주면 전주식처럼 부드럽고 걸쭉한 국물이 완성됩니다. 멸치와 다시마 본연의 깊은 감칠맛 덕분에 간을 세게 하지 않아도 온 가족이 따끈하게 즐기기 좋습니다."}, {"title": "들기름 간장 어묵 비빔국수", "meta": "⏱️ 15분 · 소면, 사각어묵, 들기름 1큰술, 진간장 1큰술, 올리고당 약간, 김가루", "recipe": "1. 끓는 물에 소면을 넣고 3분간 삶은 뒤 찬물에 팍팍 치대어 전분기를 헹궈내고 체에 밭쳐 물기를 완전히 뺍니다. 2. 사각어묵은 얇게 채 썰어 팬에 들기름 1큰술을 두르고 노릇하게 볶다가 진간장 1큰술, 올리고당 0.5큰술을 넣어 달콤고소하게 조려냅니다. 3. 볼에 소면과 볶은 어묵을 넣고 들기름 1큰술, 진간장 1작은술을 추가해 조물조물 버무립니다. 4. 접시에 담고 조미되지 않은 바삭한 김가루와 통깨를 듬뿍 뿌려 완성합니다.", "tip": "고춧가루나 마늘을 넣지 않고 들기름과 간장의 황금비율(들기름 3 : 간장 2 기준)로 맞춰 자극이 전혀 없으며, 차가운 국수 위에 따뜻한 어묵볶음을 올려 식감을 풍성하게 만듭니다.", "blogLinks": [{"title": "들기름 막국수 레시피 만들기 쯔유 간장 양념 비빔국수", "url": "https://blog.naver.com/pig_1996/224333278113", "source": "명짱의 집밥이야기 · 2026-07-01"}, {"title": "들기름국수 만들기 고소한 간장비빔국수 레시피", "url": "https://blog.naver.com/jumpingmy_87/224393847541", "source": "릴사보의 맛있는 챱챱:) · 2026-08-29"}], "blogSummary": "들기름의 깊은 풍미에 달콤짭조름한 간장 양념이 어우러져 한 입 먹으면 젓가락을 놓지 못하는 고소한 국수입니다. 쫄깃하게 볶아낸 어묵채와 김가루를 듬뿍 올려주면 아이들이 감칠맛에 반해 한 그릇을 순식간에 비워냅니다."}, {"title": "달콤한 옥수수 크림 우동", "meta": "⏱️ 15분 · 우동면 2인분, 우유 300ml, 슬라이스 치즈 2장, 스위트콘, 버터, 소금", "recipe": "1. 끓는 물에 우동면을 1분간 데쳐 찬물에 헹군 뒤 물기를 빼둡니다. 2. 팬에 버터 1작은술을 녹이고 물기를 뺀 스위트콘 3큰술을 넣어 중불에서 톡톡 소리가 날 때까지 가볍게 볶아 단맛을 끌어올립니다. 3. 우유 300ml와 데쳐둔 우동면을 넣고 우유가 끓어오를 때까지 중약불에서 끓입니다. 4. 노란 체다 슬라이스 치즈 2장을 넣고 치즈가 녹을 때까지 저어주며 걸쭉하게 크림 농도를 맞춥니다. 5. 소금 한 꼬집으로 순하게 간을 맞춘 뒤 그릇에 담아냅니다.", "tip": "생크림 없이도 우유와 체다치즈 2장만으로 훌륭한 크림 농도가 나오며, 후추나 청양고추를 일절 넣지 않아 우유의 부드러움과 옥수수의 달콤함만 가득합니다.", "blogLinks": [{"title": "베이컨 크림우동 황금레시피 | 자취생도 15분이면 완성하는 카페 스....", "url": "https://blog.naver.com/chm0411/224340075806", "source": "쓴맛단맛 · 2026-07-08"}, {"title": "크림 카레 우동 레시피 생크림없이 만들기", "url": "https://blog.naver.com/peace8012/224387492827", "source": "레즐리의 톡톡한 이야기 · 2026-08-23"}], "blogSummary": "비싼 생크림 없이 우유와 체다치즈만으로도 충분히 꾸덕하고 고소한 레스토랑 스타일 크림우동을 15분 만에 만들 수 있습니다. 톡톡 터지는 달콤한 옥수수콘 덕분에 아이들이 파스타보다 우동면을 훨씬 쫄깃하고 재밌게 먹습니다."}];
+
+    function renderGrid(filter = 'all') {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      spots.forEach((s, idx) => {
+        if (filter === 'outing' && s.type !== 'outing') return;
+        if (filter === 'festival' && s.type !== 'festival') return;
+        if (filter === 'near' && s.driveMin > 20) return;
+        const card = document.createElement('div');
+        card.className = 'spot-card';
+        card.onclick = () => openModal(idx);
+        card.innerHTML = `
+          <div>
+            <div class="badges">
+              <span class="badge ${s.type === 'outing' ? 'outing' : 'festival'}">${s.badgeType}</span>
+              <span class="badge ${s.day === 'sat' ? 'sat' : 'sun'}">${s.badgeDay}</span>
+            </div>
+            <div class="spot-title">${s.title}</div>
+            <div class="spot-drive">${s.drive}</div>
+            <div class="spot-summary">${s.summary}</div>
+          </div>
+          <div class="spot-footer">
+            <span class="noodle-tag">${s.noodleTag}</span>
+            <span>상세 보기 →</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterSpots(filter, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid(filter);
+    }
+
+    function escHtml(v) {
+      return String(v || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(u) {
+      const s = String(u || '').trim();
+      return /^https?:\/\//i.test(s) ? s : '#';
+    }
+
+    function renderBlogLinksHtml(links) {
+      if (!Array.isArray(links) || !links.length) return '';
+      return links.map(l => `
+        <a class="blog-link-item" href="${escHtml(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">
+          <span class="blog-link-title">${escHtml(l.title || '블로그 후기 보기')}</span>
+          <span class="blog-link-meta">${escHtml(l.source || '바로가기')} ↗</span>
+        </a>
+      `).join('');
+    }
+
+    function openModal(idx) {
+      const s = spots[idx];
+      document.getElementById('mBadges').innerHTML = `
+        <span class="badge ${s.type === 'outing' ? 'outing' : 'festival'}">${escHtml(s.badgeType)}</span>
+        <span class="badge ${s.day === 'sat' ? 'sat' : 'sun'}">${escHtml(s.badgeDay)}</span>
+      `;
+      document.getElementById('mTitle').textContent = s.title;
+      document.getElementById('mDrive').textContent = s.drive;
+
+      const placeAddrEl = document.getElementById('mPlaceAddr');
+      const addrParts = [s.placeAddress, s.placePhone].filter(Boolean);
+      if (addrParts.length) {
+        placeAddrEl.textContent = '📍 ' + addrParts.join(' · ☎️ ');
+        placeAddrEl.style.display = 'block';
+      } else {
+        placeAddrEl.style.display = 'none';
+      }
+
+      document.getElementById('mGirl').textContent = s.girl;
+      document.getElementById('mBoy').textContent = s.boy;
+      document.getElementById('mTip').textContent = s.tip;
+      document.getElementById('mParking').textContent = s.parking || '전용 주차장 완비 (주차 편의 우수)';
+      document.getElementById('mNoodleName').textContent = s.noodleName;
+      document.getElementById('mNoodleDesc').textContent = s.noodleDesc;
+
+      const foodAddrEl = document.getElementById('mFoodAddr');
+      const fAddrParts = [s.foodAddress, s.foodPhone].filter(Boolean);
+      if (fAddrParts.length) {
+        foodAddrEl.textContent = '📍 ' + fAddrParts.join(' · ☎️ ');
+        foodAddrEl.style.display = 'block';
+      } else {
+        foodAddrEl.style.display = 'none';
+      }
+
+      const blogBox = document.getElementById('mBlogBox');
+      const bSum = (s.blogSummary || '').trim();
+      const nbSum = (s.noodleBlogSummary || '').trim();
+      const bLinks = Array.isArray(s.blogLinks) ? s.blogLinks : [];
+      if (bSum || nbSum || bLinks.length) {
+        document.getElementById('mBlogSummary').textContent = bSum || '방문 전 아래 블로그 후기 링크에서 최신 주차·동선 정보를 확인하세요.';
+        const nbWrap = document.getElementById('mNoodleBlogWrap');
+        if (nbSum) {
+          document.getElementById('mNoodleBlogSummary').textContent = nbSum;
+          nbWrap.style.display = 'block';
+        } else {
+          nbWrap.style.display = 'none';
+        }
+        const blWrap = document.getElementById('mBlogLinksWrap');
+        if (bLinks.length) {
+          document.getElementById('mBlogLinks').innerHTML = renderBlogLinksHtml(bLinks);
+          blWrap.style.display = 'block';
+        } else {
+          blWrap.style.display = 'none';
+        }
+        blogBox.style.display = 'block';
+      } else {
+        blogBox.style.display = 'none';
+      }
+
+      const placeLinkEl = document.getElementById('mPlaceLink');
+      const foodLinkEl = document.getElementById('mFoodLink');
+      if (s.kakaoPlaceUrl && /^https?:\/\//i.test(s.kakaoPlaceUrl)) {
+        placeLinkEl.href = s.kakaoPlaceUrl;
+        placeLinkEl.textContent = '🗺️ 카카오맵 장소';
+      } else {
+        placeLinkEl.href = 'https://map.naver.com/p/search/' + encodeURIComponent(s.placeQuery || s.title);
+        placeLinkEl.textContent = '🗺️ 장소 지도';
+      }
+      if (s.kakaoFoodUrl && /^https?:\/\//i.test(s.kakaoFoodUrl)) {
+        foodLinkEl.href = s.kakaoFoodUrl;
+        foodLinkEl.textContent = '🍜 카카오맵 국수집';
+      } else {
+        foodLinkEl.href = 'https://map.naver.com/p/search/' + encodeURIComponent(s.foodQuery || s.noodleTag || '');
+        foodLinkEl.textContent = '🍜 국수집 지도';
+      }
+      document.getElementById('mSiteLink').href = s.siteUrl || ('https://map.naver.com/p/search/' + encodeURIComponent(s.placeQuery || s.title));
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function openExtraModal(kind, idx) {
+      const item = kind === 'play' ? homePlays[idx] : kidsMeals[idx];
+      if (!item) return;
+      const badgesEl = document.getElementById('emBadges');
+      const titleEl = document.getElementById('emTitle');
+      const metaEl = document.getElementById('emMeta');
+      const bodyEl = document.getElementById('emBody');
+
+      if (kind === 'play') {
+        const pPrep = item.prep || (item.materials ? '🧰 준비물: ' + item.materials : '');
+        const pGirl = item.girl || item.girlPoint || '';
+        const pBoy = item.boy || item.boyPoint || '';
+        const pTip = item.tip || item.parentTip || '';
+        badgesEl.innerHTML = `<span class="badge play">🏠 집안 놀이 ${idx + 1}</span><span class="badge mild">${escHtml(item.tag || '실내 놀이')}</span>`;
+        titleEl.textContent = item.title || '';
+        metaEl.textContent = pPrep;
+        bodyEl.innerHTML = `
+          <div class="detail-box"><strong>👧 은우(7세) 포인트</strong><p>${escHtml(pGirl)}</p></div>
+          <div class="detail-box"><strong>👦 우준(3세) 포인트</strong><p>${escHtml(pBoy)}</p></div>
+          <div class="detail-box"><strong>💡 부모 팁</strong><p>${escHtml(pTip)}</p></div>
+        `;
+      } else {
+        const mMeta = item.meta || [item.cookTime ? '⏱️ ' + item.cookTime : '', item.ingredients || ''].filter(Boolean).join(' · ');
+        const mRecipe = item.recipe || item.steps || '';
+        const mTip = item.tip || item.kidTip || '';
+        badgesEl.innerHTML = `<span class="badge meal">${escHtml(item.dayBadge || '🍲 주말 추천')}</span><span class="badge mild">${escHtml(item.mildBadge || '🌶️ 맵기 0%')}</span>`;
+        titleEl.textContent = item.title || '';
+        metaEl.textContent = mMeta;
+        bodyEl.innerHTML = `
+          <div class="detail-box"><strong>👩‍🍳 3단계 초간단 레시피</strong><p>${escHtml(mRecipe)}</p></div>
+          <div class="detail-box"><strong>👶 아이 맞춤 팁 (은우 7세 · 우준 3세)</strong><p>${escHtml(mTip)}</p></div>
+        `;
+      }
+
+      const bBox = document.getElementById('emBlogBox');
+      const bSum = (item.blogSummary || '').trim();
+      const bLinks = Array.isArray(item.blogLinks) ? item.blogLinks : [];
+      if (bSum || bLinks.length) {
+        document.getElementById('emBlogSummary').textContent = bSum || '아래 참고 블로그에서 실전 사진·세부 팁을 직접 확인해 보세요.';
+        const blWrap = document.getElementById('emBlogLinksWrap');
+        if (bLinks.length) {
+          document.getElementById('emBlogLinks').innerHTML = renderBlogLinksHtml(bLinks);
+          blWrap.style.display = 'block';
+        } else {
+          blWrap.style.display = 'none';
+        }
+        bBox.style.display = 'block';
+      } else {
+        bBox.style.display = 'none';
+      }
+
+      document.getElementById('extraModalBackdrop').classList.add('open');
+    }
+
+    function closeExtraModal() {
+      document.getElementById('extraModalBackdrop').classList.remove('open');
+    }
+
+    function openChecklist() {
+      document.getElementById('ckBackdrop').classList.add('open');
+    }
+
+    function closeChecklist() {
+      document.getElementById('ckBackdrop').classList.remove('open');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderExtras() {
+      const playGrid = document.getElementById('homePlayGrid');
+      if (playGrid && Array.isArray(homePlays)) {
+        playGrid.innerHTML = homePlays.map((p, idx) => {
+          const linkCount = Array.isArray(p.blogLinks) ? p.blogLinks.length : 0;
+          const footerLabel = (p.blogSummary || linkCount) ? `📝 후기 요약${linkCount ? ` · 링크 ${linkCount}개` : ''}` : '놀이 상세';
+          return `
+          <article class="extra-card" onclick="openExtraModal('play', ${idx})">
+            <div class="badges">
+              <span class="badge play">🏠 집안 놀이 ${idx + 1}</span>
+              <span class="badge mild">${escHtml(p.tag || '실내 놀이')}</span>
+            </div>
+            <div class="spot-title">${escHtml(p.title)}</div>
+            <div class="extra-meta">${escHtml(p.prep || (p.materials ? '🧰 준비물: ' + p.materials : ''))}</div>
+            <div class="mini-box"><strong>👧 은우(7세) 포인트</strong>${escHtml(p.girl || p.girlPoint || '')}</div>
+            <div class="mini-box"><strong>👦 우준(3세) 포인트</strong>${escHtml(p.boy || p.boyPoint || '')}</div>
+            <div class="mini-box"><strong>💡 부모 팁</strong>${escHtml(p.tip || p.parentTip || '')}</div>
+            <div class="extra-footer"><span>${footerLabel}</span><span>자세히 보기 →</span></div>
+          </article>`;
+        }).join('');
+      }
+      const mealGrid = document.getElementById('kidsMealGrid');
+      if (mealGrid && Array.isArray(kidsMeals)) {
+        mealGrid.innerHTML = kidsMeals.map((m, idx) => {
+          const linkCount = Array.isArray(m.blogLinks) ? m.blogLinks.length : 0;
+          const footerLabel = (m.blogSummary || linkCount) ? `📝 레시피 후기${linkCount ? ` · 링크 ${linkCount}개` : ''}` : '레시피 상세';
+          return `
+          <article class="extra-card" onclick="openExtraModal('meal', ${idx})">
+            <div class="badges">
+              <span class="badge meal">${escHtml(m.dayBadge || '🍲 주말 추천')}</span>
+              <span class="badge mild">${escHtml(m.mildBadge || '🌶️ 맵기 0%')}</span>
+            </div>
+            <div class="spot-title">${escHtml(m.title)}</div>
+            <div class="extra-meta">${escHtml(m.meta || [m.cookTime ? '⏱️ ' + m.cookTime : '', m.ingredients || ''].filter(Boolean).join(' · '))}</div>
+            <div class="mini-box"><strong>👩‍🍳 3단계 초간단 레시피</strong>${escHtml(m.recipe || m.steps || '')}</div>
+            <div class="mini-box"><strong>👶 아이 맞춤 팁 (은우 7세 · 우준 3세)</strong>${escHtml(m.tip || m.kidTip || '')}</div>
+            <div class="extra-footer"><span>${footerLabel}</span><span>자세히 보기 →</span></div>
+          </article>`;
+        }).join('');
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeExtraModal();
+        closeChecklist();
+      }
+    });
+
+    renderGrid();
+    renderExtras();
+    /*__WC_DARK_JS__*/
+    function applyWcTheme(t) {
+      document.documentElement.dataset.theme = (t === 'dark') ? 'dark' : 'light';
+    }
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved) applyWcTheme(saved);
+    } catch (e) {}
+    window.addEventListener('message', function(e) {
+      if (e.data && e.data.type === 'wc-theme') applyWcTheme(e.data.theme);
+    });
+  </script>
+</body>
+</html>

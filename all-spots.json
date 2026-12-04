@@ -1,9 +1,445 @@
 {
   "meta": {
-    "uniqueCount": 48,
-    "weekCount": 8
+    "uniqueCount": 53,
+    "weekCount": 9
   },
   "spots": [
+    {
+      "type": "outing",
+      "day": "sun",
+      "driveMin": 34,
+      "badgeType": "🌳 나들이 2",
+      "badgeDay": "🌧️ 일요일 온실",
+      "title": "화성 우리꽃식물원",
+      "drive": "🚗 자차 약 34분 (26.7km · 화성시 만세구)",
+      "summary": "한옥 형태의 대형 유리온실 '사계절관'에서 궂은 날씨에도 비를 피해 우리나라 석산과 1,100여 종의 사계절 식물을 쾌적하게 만날 수 있는 식물원입니다.",
+      "girl": "은우 눈길을 사로잡는 사계절관 온실 바위산 폭포와 알록달록한 계절 식물, 파리지옥 등 이색 식물 탐색",
+      "boy": "단차 없는 온실 데크길을 따라 우준이 유모차로 즐기는 따뜻하고 여유로운 산책(화성시민 할인 적용, 영유아 무료)",
+      "tip": "자체 유모차 대여 서비스가 없으므로 개인 유모차를 필수로 지참해야 하며, 온실 내에는 화장실이나 기저귀 교환대가 마땅치 않으므로 매표소 인근 편의시설을 미리 이용하세요.",
+      "parking": "매표소 바로 앞 전용 야외 주차장을 전면 무료로 여유롭게 이용할 수 있습니다.",
+      "noodleTag": "🍜 제담칼국수 향남점",
+      "noodleName": "🍜 연계 국수집: 제담칼국수 향남점 (차로 약 6분)",
+      "noodleDesc": "제담칼국수 향남점(화성시 만세구 향남읍 평6길 10, 2층). 통오징어와 조개가 푸짐하게 들어간 맵지 않고 시원한 해물칼국수와 수제비, 파전 메뉴를 운영하며, 건물 앞 전용 주차공간과 아기의자를 구비했습니다.",
+      "placeQuery": "우리꽃식물원",
+      "foodQuery": "제담칼국수 향남점",
+      "siteUrl": "https://botanic.hscity.go.kr/botanic/intro/price.jsp",
+      "kakaoPlaceUrl": "http://place.map.kakao.com/11487287",
+      "placeAddress": "경기 화성시 만세구 팔탄면 3.1만세로 777-17",
+      "placePhone": "031-5189-6160",
+      "kakaoFoodUrl": "http://place.map.kakao.com/1277961325",
+      "foodAddress": "경기 화성시 만세구 향남읍 평6길 10",
+      "foodPhone": "031-352-0024",
+      "blogLinks": [
+        {
+          "title": "화성시 우리꽃 식물원 방문후기｜아이와 가기 좋은 화성 나들이",
+          "url": "https://blog.naver.com/dmswls673/224419210492",
+          "source": "˚୨୧⋆｡은땅이네 놀러와˚ ༘♡ ⋆｡˚ · 2026-09-21"
+        },
+        {
+          "title": "아이와 가는 화성 당일치기 가족여행 코스 (융건릉 · 공룡알 화석산....",
+          "url": "https://blog.naver.com/ckm22c/224491024300",
+          "source": "Travel / Welding / News · 2026-11-25"
+        },
+        {
+          "title": "화성 우리꽃식물원 후기｜24개월 아기랑 갔다가 땀으로 끝난 여름 나들이",
+          "url": "https://blog.naver.com/covo135/224391350216",
+          "source": "育兒日常_육아일상 · 2026-08-26"
+        },
+        {
+          "title": "[맛집] 향남 점심 칼국수 제담칼국수 향남점 후기",
+          "url": "https://blog.naver.com/240624-/224418325229",
+          "source": "가을겨울 · 2026-09-21"
+        }
+      ],
+      "blogSummary": "한옥 유리온실 사계절관 내부는 휠체어와 유모차 이동 동선 표지가 잘 되어 있어 덜컹거림 없이 관람하기 좋습니다. 현장 유모차 대여는 불가하므로 개인 유모차를 챙겨야 하며, 비 오는 날 온실 특유의 아늑한 분위기를 누릴 수 있습니다.",
+      "noodleBlogSummary": "식당 앞 주차공간이 넉넉하고 매장 내 아기의자가 넉넉히 비치되어 있어 영유아 동반 가족 외식으로 제격입니다. 맑고 시원한 해물 베이스 육수로 아이와 함께 부담 없이 나눠 먹기 좋습니다.",
+      "key": "화성우리꽃식물원",
+      "envType": "both",
+      "latestDate": "2026-12-04",
+      "endDate": null,
+      "latestWeek": "12월 1주",
+      "latestPath": "docs/2026-12/2026-12-04.html",
+      "recommendCount": 1,
+      "appearances": [
+        {
+          "id": "2026-12-04",
+          "date": "2026-12-04",
+          "week": "12월 1주",
+          "path": "docs/2026-12/2026-12-04.html"
+        }
+      ],
+      "clusterId": "c-0",
+      "groupCount": 2,
+      "relatedSpots": [
+        {
+          "key": "화성시우리꽃식물원(한옥온실)",
+          "title": "화성시 우리꽃식물원 (한옥 온실)",
+          "latestDate": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "type": "festival",
+      "day": "sat",
+      "driveMin": 33,
+      "badgeType": "🎉 전시 2",
+      "badgeDay": "🌧️ 토요일 실내",
+      "title": "수원화성박물관 특별기획전시",
+      "drive": "🚗 자차 약 33분 (15.3km · 수원시 팔달구)",
+      "summary": "12월 13일까지 진행되는 특별기획전시 <백성과 함께 이룬 만년대업, 수원화성>과 알찬 1층 어린이체험실을 날씨와 무관하게 둘러볼 수 있는 실내 박물관입니다.",
+      "girl": "은우를 위한 거중기·녹로 모형 조작, 수원화성 축성 블록 쌓기 등 8가지 참여형 활동이 있는 1층 어린이체험실(당일 현장/사전 확인)",
+      "boy": "1층 인포메이션 유아차 무료 대여 및 휠체어 경사로를 통한 우준이 맞춤형 실내 관람(12세 이하 영유아 관람료 무료)",
+      "tip": "1층 로비 수유실 내 기저귀교환대와 정수기 등이 완비되어 있으며, 일반 화장실에도 영유아 거치대가 설치되어 있어 편안하게 케어할 수 있습니다.",
+      "parking": "박물관 전용 주차장(최초 60분 무료, 이후 10분당 300원, 1일 최대 7,000원) 이용. 주말 정오 무렵에는 만차가 될 수 있어 오전 방문이 좋습니다.",
+      "noodleTag": "🍜 영통백합칼국수 광교점",
+      "noodleName": "🍜 연계 국수집: 영통백합칼국수 광교점 (차로 약 16분)",
+      "noodleDesc": "영통백합칼국수 광교점(수원시 영통구 광교호수공원로 80, 앨리웨이 2층). 살아있는 싱싱한 백합 조개로 우려낸 맑고 시원한 육수의 백합칼국수와 와규 샤브샤브, 미나리 계란죽을 판매하며, 앨리웨이 무료 주차(최대 4시간)와 아기의자·유아식기를 완비했습니다.",
+      "placeQuery": "수원화성박물관",
+      "foodQuery": "영통백합칼국수 광교점",
+      "siteUrl": "https://www.swcf.or.kr/?p=69",
+      "kakaoPlaceUrl": "http://place.map.kakao.com/12027576",
+      "placeAddress": "경기 수원시 팔달구 창룡대로 21",
+      "placePhone": "031-5191-4242",
+      "kakaoFoodUrl": "http://place.map.kakao.com/1641303184",
+      "foodAddress": "경기 수원시 영통구 광교호수공원로 80",
+      "foodPhone": "031-217-8324",
+      "blogLinks": [
+        {
+          "title": "초등 3·4학년 사회 체험학습 수원 코스 | 수원화성 + 국립지도박물관....",
+          "url": "https://blog.naver.com/lucete_stella/224489420749",
+          "source": "오늘두잉 · 2026-11-24"
+        },
+        {
+          "title": "수원 화성행궁 입장료·주차요금·11월 운영시간 총정리｜정조의 궁....",
+          "url": "https://blog.naver.com/tmdgus9516/224488042097",
+          "source": "요모조모 살아보기 · 2026-11-23"
+        },
+        {
+          "title": "수원 행궁동 가볼만한곳, 수원화성박물관 주차·입장료·전시 후기",
+          "url": "https://blog.naver.com/sunhay1004/224435284079",
+          "source": "오씨 블러그:) · 2026-10-12"
+        },
+        {
+          "title": "[맛집] 광교호수공원 맛집 영통백합칼국수 광교점 | 백합탕샤브샤브 파전 ....",
+          "url": "https://blog.naver.com/susune0601/224478707865",
+          "source": "susune daily · 2026-11-16"
+        }
+      ],
+      "blogSummary": "12세 이하 무료입장에 최초 1시간 무료 주차가 지원되어 가성비 높은 실내 나들이 코스입니다. 1층 어린이체험실의 거중기 원리 체험과 색칠 놀이가 알차며, 건물 전체가 평탄해 유아차로 돌아보기 무척 편리합니다.",
+      "noodleBlogSummary": "앨리웨이 건물 내 넉넉한 주차(최대 4시간 무료)와 넉넉한 아기의자, 유아 식기가 완비되어 아기 동반 가족 손님이 매우 많습니다. 백합 조개의 맑고 깊은 국물에 칼국수와 부드러운 계란죽을 만들어 먹일 수 있어 아이 식사로 안성맞춤입니다.",
+      "key": "수원화성박물관특별기획전시",
+      "envType": "indoor",
+      "latestDate": "2026-12-04",
+      "endDate": "2026-12-11",
+      "latestWeek": "12월 1주",
+      "latestPath": "docs/2026-12/2026-12-04.html",
+      "recommendCount": 1,
+      "appearances": [
+        {
+          "id": "2026-12-04",
+          "date": "2026-12-04",
+          "week": "12월 1주",
+          "path": "docs/2026-12/2026-12-04.html"
+        }
+      ],
+      "clusterId": "c-1",
+      "groupCount": 1,
+      "relatedSpots": []
+    },
+    {
+      "type": "festival",
+      "day": "sun",
+      "driveMin": 34,
+      "badgeType": "🎉 전시 1",
+      "badgeDay": "⏰ 12.06 마감",
+      "title": "수원박물관 특별기획전",
+      "drive": "🚗 자차 약 34분 (16.5km · 수원시 영통구)",
+      "summary": "12월 6일(일)까지 펼쳐지는 특별기획전 <개인 소장에서 공공 유산으로 – 근당 양택동>과 1층 어린이체험실을 여유롭게 관람할 수 있는 영통 도심 속 역사문화 공간입니다.",
+      "girl": "은우 눈높이에 맞춘 1층 어린이체험실(탁본 체험·퍼즐·미디어 인터랙티브 놀이) 및 역사실 속 옛 수원 거리 모형 감상",
+      "boy": "1층 안내데스크 유모차 무료 대여 및 전 층 엘리베이터 완비로 우준이 유모차 이동에 무리가 없는 무장애 관람(12세 이하 어린이 무료)",
+      "tip": "2층에 수유실 및 기저귀교환대가 마련되어 있으며, 1층 어린이체험실은 현장 접수로 붐빔 없이 여유롭게 체험할 수 있습니다(월요일 정기휴무).",
+      "parking": "박물관 앞 지상 전용 주차장을 무료로 이용할 수 있으며, 주차선이 쾌적하고 전기차 충전 구역도 지원됩니다.",
+      "noodleTag": "🍜 효자면 수원광교본점",
+      "noodleName": "🍜 연계 국수집: 효자면 수원광교본점 (차로 약 8분)",
+      "noodleDesc": "효자면 수원광교본점(수원시 영통구 센트럴파크로127번길 80-2). 들깨와 계란을 듬뿍 풀어 고소하고 부드러운 자극 없는 효자면 칼국수와 수제 돈까스(일일 한정), 유아의자·유아식기를 완비했습니다(매장 앞 무료 주차 가능).",
+      "placeQuery": "수원박물관",
+      "foodQuery": "효자면 수원광교본점",
+      "siteUrl": "https://smuseum.suwon.go.kr/sw/menu/baseView?menuLevel=1&menuNo=12",
+      "kakaoPlaceUrl": "http://place.map.kakao.com/7958133",
+      "placeAddress": "경기 수원시 영통구 창룡대로 265",
+      "placePhone": "031-5191-4150",
+      "kakaoFoodUrl": "http://place.map.kakao.com/1754984212",
+      "foodAddress": "경기 수원시 영통구 센트럴파크로127번길 80-2",
+      "foodPhone": "0502-5551-0619",
+      "blogLinks": [
+        {
+          "title": "초등 3·4학년 사회 체험학습 수원 코스 | 수원화성 + 국립지도박물관....",
+          "url": "https://blog.naver.com/lucete_stella/224489420749",
+          "source": "오늘두잉 · 2026-11-24"
+        },
+        {
+          "title": "수원 나들이 \"추운 날 어디로\" 요금·주차까지 정리",
+          "url": "https://blog.naver.com/checkcheck100/224502164643",
+          "source": "체크지기의 알뜰한 여행노트 · 2026-12-03"
+        },
+        {
+          "title": "수원 용인 12월 아이들과 실내 갈만한곳 수원박물관 방문후기",
+          "url": "https://blog.naver.com/rackmaster/224498722950",
+          "source": "다둥이아빠 최선수 생존기 · 2026-12-01"
+        },
+        {
+          "title": "[맛집] 광교 맛집 효자면 수원광교본점, 진한 효자면 칼국수부터 얼큰한 장....",
+          "url": "https://blog.naver.com/yonikiki272/224490568640",
+          "source": "리본의 TRIP ARCHIVE · 2026-11-24"
+        }
+      ],
+      "blogSummary": "주차장이 무료이며 1층 어린이체험실은 아기자기한 교구와 미디어 체험이 마련되어 있어 미취학 유아들이 한두 시간 집중해 놀기 좋습니다. 박물관 동선이 넓고 엘리베이터가 잘 연결되어 유모차로 특별전까지 조용하게 관람하기에 쾌적합니다.",
+      "noodleBlogSummary": "매장 바로 앞 주차공간과 유아의자, 아이 전용 식기가 완비되어 있어 가족 외식하기 매우 편리합니다. 맵지 않고 부드러운 들깨 계란 칼국수와 바삭한 수제 돈까스는 아이들이 특히 좋아하는 인기 메뉴입니다.",
+      "key": "수원박물관특별기획전",
+      "envType": "indoor",
+      "latestDate": "2026-12-04",
+      "endDate": "2026-12-11",
+      "latestWeek": "12월 1주",
+      "latestPath": "docs/2026-12/2026-12-04.html",
+      "recommendCount": 1,
+      "appearances": [
+        {
+          "id": "2026-12-04",
+          "date": "2026-12-04",
+          "week": "12월 1주",
+          "path": "docs/2026-12/2026-12-04.html"
+        }
+      ],
+      "clusterId": "c-2",
+      "groupCount": 1,
+      "relatedSpots": []
+    },
+    {
+      "type": "outing",
+      "day": "sat",
+      "driveMin": 33,
+      "badgeType": "🌳 나들이 3",
+      "badgeDay": "🌧️ 토요일 온실",
+      "title": "수원 일월수목원",
+      "drive": "🚗 자차 약 33분 (18.2km · 수원시 장안구)",
+      "summary": "전 구간 단차 없는 무장애(BF) 설계로 조성된 대형 실내 전시온실에서 사막·지중해 식물을 날씨 걱정 없이 쾌적하게 둘러볼 수 있는 도심형 수목원입니다.",
+      "girl": "은우가 호기심 가득 관찰하는 온실 속 이색 선인장, 올리브나무, 바나나나무 및 실내 수로의 물고기 구경",
+      "boy": "턱이 없어 유모차가 부드럽게 굴러가는 전시온실 평탄 데크길에서 우준이와 편안한 실내 유모차 산책(만 6세 이하 무료)",
+      "tip": "방문자센터 1층에 쾌적한 에어컨·난방 완비 수유실, 기저귀교환대, 유아차 대여소(신분증 지참)가 잘 갖춰져 있어 어린 아기 동반에 최적화되어 있습니다.",
+      "parking": "수목원 전용 주차장 완비(3시간 이내 2,000원, 3~6시간 3,000원, 다자녀·경차 50% 할인). 만차 시 도보 거리 일월공원 공영주차장 활용 권장.",
+      "noodleTag": "🍜 다선칼국수 본점",
+      "noodleName": "🍜 연계 국수집: 다선칼국수 본점 (차로 약 14분)",
+      "noodleDesc": "다선칼국수 본점(수원시 팔달구 향교로 48). 슴슴하고 자극 없는 맑은 국물의 바지락칼국수와 보리밥, 촉촉한 보쌈 수육을 선보이나 전용 주차장과 아기의자가 없으므로 인근 유료주차장(대주파크빌 등) 이용 및 휴대용 부스터 준비가 권장됩니다.",
+      "placeQuery": "일월수목원",
+      "foodQuery": "수원역 다선칼국수 본점",
+      "siteUrl": "https://www.suwon.go.kr/culture/index.do",
+      "kakaoPlaceUrl": "http://place.map.kakao.com/380088639",
+      "placeAddress": "경기 수원시 장안구 일월로 61",
+      "placePhone": "031-369-2380",
+      "kakaoFoodUrl": "http://place.map.kakao.com/319148235",
+      "foodAddress": "경기 수원시 팔달구 향교로 48",
+      "foodPhone": "031-253-7788",
+      "blogLinks": [
+        {
+          "title": "[수원] 일월수목원 - 방문 후기 (with. 5개월 아기와 가을외출 / 유모차....",
+          "url": "https://blog.naver.com/rizzo_1111/224495224572",
+          "source": "리쪼 當_當 · 2026-11-27"
+        },
+        {
+          "title": "서울근교 아기와 가볼만한곳 | 수원 일월수목원 6개월 아기 유모차 ....",
+          "url": "https://blog.naver.com/sse_ull/224442645592",
+          "source": "뜌비의 하루 · 2026-10-15"
+        },
+        {
+          "title": "수원 일월수목원 아기랑 가을 나들이 후기 | 주차, 야간개장, 카페, 부현갈비",
+          "url": "https://blog.naver.com/momoe3723/224425819677",
+          "source": "버터레몬의 심플라이프 · 2026-09-29"
+        },
+        {
+          "title": "[맛집] [수원 매산동] 수원역 맛집 다선칼국수 본점 주말방문 후기, 칼국수....",
+          "url": "https://blog.naver.com/suwon1002/224488241215",
+          "source": "좌충우돌 거니네 · 2026-11-23"
+        }
+      ],
+      "blogSummary": "전시온실뿐 아니라 야외 산책로까지 완만한 평지와 데크로 이어져 유모차가 전혀 덜컹거리지 않고 부드럽게 밀립니다. 방문자센터 1층 수유실 환경이 청결하고 유아차 대여도 수월해 돌 전후 아기와 방문하기에 손꼽히는 명소입니다.",
+      "noodleBlogSummary": "맑고 개운한 바지락칼국수와 담백한 수육 조합으로 온 가족 식사에 알맞으나, 매장 내 아기의자와 전용 주차가 지원되지 않아 카시트/유모차 휴대나 사전 확인이 필요합니다.",
+      "key": "수원일월수목원",
+      "envType": "both",
+      "latestDate": "2026-12-04",
+      "endDate": null,
+      "latestWeek": "12월 1주",
+      "latestPath": "docs/2026-12/2026-12-04.html",
+      "recommendCount": 2,
+      "appearances": [
+        {
+          "id": "2026-12-04",
+          "date": "2026-12-04",
+          "week": "12월 1주",
+          "path": "docs/2026-12/2026-12-04.html"
+        },
+        {
+          "id": "2026-11-14",
+          "date": "2026-11-14",
+          "week": "11월 2주",
+          "path": "docs/2026-11/2026-11-14.html"
+        }
+      ],
+      "clusterId": "c-3",
+      "groupCount": 2,
+      "relatedSpots": []
+    },
+    {
+      "type": "festival",
+      "day": "sun",
+      "driveMin": 89,
+      "badgeType": "🎉 전시 3",
+      "badgeDay": "🆕 11.27 개막",
+      "title": "국립중앙박물관 특별전 모던 아트의 탄생",
+      "drive": "🚗 자차 약 89분 (47.9km · 서울 용산구)",
+      "summary": "11월 27일 개막한 화제의 특별전 《모던 아트의 탄생》과 국립 어린이박물관, 광활한 상설전시실을 비 오는 날 풀코스로 누릴 수 있는 국가대표 복합 문화공간입니다.",
+      "girl": "은우와 사전 예약으로 방문하는 어린이박물관의 다채로운 인터랙티브 체험 및 특별전 명화 속 빛과 색감 탐색",
+      "boy": "상설전시관 1층 안내데스크 유모차 무료 대여 및 넓고 쾌적한 무장애 복도를 따라 우준이와 함께하는 실내 유모차 투어(상설관 무료)",
+      "tip": "상설전시실 1층 문화상품점 맞은편 수유실(전자레인지·수유쿠션 구비) 및 모든 층 화장실 기저귀교환대를 이용할 수 있으며, 이촌역 2번 출구 박물관나들길 지하 연결통로로 비를 전혀 맞지 않고 이동 가능합니다.",
+      "parking": "옥내외 대형 주차장 완비(기본 60분 1,000원, 초과 10분당 500원, 일 최대 30,000원). 두 자녀 다자녀 카드 소지 시 30%, 세 자녀 50% 주차 감면 적용.",
+      "noodleTag": "🍜 차이옌 이촌점",
+      "noodleName": "🍜 연계 국수집: 차이옌 이촌점 (차로 약 7분)",
+      "noodleDesc": "차이옌(서울 용산구 이촌로88길 8, 이촌역 인근). 매장 앞 편리한 발렛파킹(3,000원)을 지원하며, 맵지 않은 부드러운 유니짜장면, 삼선우동, 게살볶음밥과 아기의자·뽀로로 유아 식기를 갖춰 아이 동반 가족 식사로 쾌적합니다.",
+      "placeQuery": "국립중앙박물관",
+      "foodQuery": "이촌역 차이옌",
+      "siteUrl": "https://nol.yanolja.com/ticket/products/26000891",
+      "kakaoPlaceUrl": "http://place.map.kakao.com/8830150",
+      "placeAddress": "서울 용산구 서빙고로 137",
+      "placePhone": "02-2077-9000",
+      "kakaoFoodUrl": "http://place.map.kakao.com/19711157",
+      "foodAddress": "서울 용산구 이촌로88길 8",
+      "foodPhone": "02-792-0872",
+      "blogLinks": [
+        {
+          "title": "국립중앙박물관 완벽 가이드: 지하철 연결통로, 휴무일, 필수 유물....",
+          "url": "https://blog.naver.com/blood_g2/224438893470",
+          "source": "유용한 일상 랩 · 2026-10-12"
+        },
+        {
+          "title": "국립중앙박물관 초등 성인 도슨트투어 예약후기 | 주차 꿀팁 실내데....",
+          "url": "https://blog.naver.com/imawriterr/224500407261",
+          "source": "WRITER의 하루 : 감성 • 신혼 • 라이프 ˚₊·♡ · 2026-12-01"
+        },
+        {
+          "title": "나의 버킷리스트 성공 국립중앙박물관 후기 | 주차, 꿀팁, 스압주의",
+          "url": "https://blog.naver.com/megii__s2/224474248375",
+          "source": "Tu vida va a dar flores : 네 삶은 꽃 필거야 · 2026-11-12"
+        },
+        {
+          "title": "[맛집] 용산 탈모관리 산후탈모 두피관리 리치앤영 찐추천 후기",
+          "url": "https://blog.naver.com/p3294/224180583666",
+          "source": "choilog · 2026-02-11"
+        }
+      ],
+      "blogSummary": "전시관 사이 복도가 광활하고 턱이 없어 비 오는 날에도 쾌적하게 유모차를 밀며 관람할 수 있습니다. 어린이박물관은 14일 전 사전 예약이 필수이며, 상설전시관 1층 수유실 관리가 깨끗해 어린 월령 아기 케어에 부족함이 없습니다.",
+      "noodleBlogSummary": "박물관 인근에서 드물게 발렛 주차가 가능해 주차 스트레스가 없고 회전율이 빠릅니다. 아기의자와 뽀로로 식판을 챙겨주며, 자극적이지 않고 달콤한 유니짜장과 볶음밥이 있어 아이들이 남김없이 잘 먹습니다.",
+      "key": "국립중앙박물관특별전모던아트의탄생",
+      "envType": "indoor",
+      "latestDate": "2026-12-04",
+      "endDate": "2026-12-11",
+      "latestWeek": "12월 1주",
+      "latestPath": "docs/2026-12/2026-12-04.html",
+      "recommendCount": 1,
+      "appearances": [
+        {
+          "id": "2026-12-04",
+          "date": "2026-12-04",
+          "week": "12월 1주",
+          "path": "docs/2026-12/2026-12-04.html"
+        }
+      ],
+      "clusterId": "c-4",
+      "groupCount": 1,
+      "relatedSpots": []
+    },
+    {
+      "type": "outing",
+      "day": "sat",
+      "driveMin": 51,
+      "badgeType": "🌳 나들이 1",
+      "badgeDay": "🌧️ 토요일 실내",
+      "title": "국립과천과학관",
+      "drive": "🚗 자차 약 51분 (44.3km · 과천시 상하벌로)",
+      "summary": "비 오는 주말에도 100% 실내에서 하루 종일 쾌적하게 즐길 수 있는 대형 국립 과학관으로, 웅장한 공룡 화석과 예약제 유아체험관이 큰 인기입니다.",
+      "girl": "은우 취향을 저격하는 2층 자연사관의 거대 공룡 화석 및 1층 첨단기술관의 반짝이는 로봇·우주 SF 전시 관람",
+      "boy": "우준이를 위한 미취학 전용 1층 유아체험관(36개월 미만 영유아 놀이터 별도 구비, 이용일 3일 전 밤 9시 온라인 사전예약 필수, 무료)",
+      "tip": "본관 1층 안내데스크에서 신분증 제시 후 유모차 무료 대여가 가능하며, 유아체험관 바로 옆 수유실(전자레인지·기저귀교환대 구비) 및 과학카페를 이용할 수 있습니다.",
+      "parking": "중앙·동·서 주차장(총 1,112대) 기본 2시간 3,000원, 이후 30분당 500원(일 최대 10,000원). 다자녀·친환경차 감면 가능하며 유모차 하차 시 동주차장 쪽 진입이 수월합니다.",
+      "noodleTag": "🍜 과천 한성칼국수",
+      "noodleName": "🍜 연계 국수집: 과천 한성칼국수 (차로 약 9분)",
+      "noodleDesc": "한성칼국수(과천시 중앙로 525, 선바위역 인근). 자극 없이 깊고 순한 사골·한우 양지 육수 칼국수(12,000원~13,000원)와 담백한 접시만두를 갖추고 있으며, 전담 주차 안내원과 넓은 전용 주차장, 아기의자를 완비했습니다.",
+      "placeQuery": "국립과천과학관",
+      "foodQuery": "과천 한성칼국수",
+      "siteUrl": "https://www.sciencecenter.go.kr/gnsm/exhibit/child",
+      "kakaoPlaceUrl": "http://place.map.kakao.com/11374610",
+      "placeAddress": "경기 과천시 상하벌로 110",
+      "placePhone": "02-3677-1500",
+      "kakaoFoodUrl": "http://place.map.kakao.com/15103107",
+      "foodAddress": "경기 과천시 중앙로 525",
+      "foodPhone": "02-502-7577",
+      "blogLinks": [
+        {
+          "title": "국립과천과학관 예약 방법, 유아체험관과 주차·휴관일 아이랑 가기....",
+          "url": "https://blog.naver.com/bodybalance78/224495170012",
+          "source": "Jessica Secret · 2026-11-28"
+        },
+        {
+          "title": "[25개월 아기와 나들이] 국립과천과학관 내돈내산 방문기! 야외 공룡....",
+          "url": "https://blog.naver.com/minibean1004/224419859451",
+          "source": "온자매네 · 2026-09-22"
+        },
+        {
+          "title": "국립과천과학관 유아체험관 아기랑 다녀온 후기 주차 예약 팁",
+          "url": "https://blog.naver.com/karina_1026/224474849777",
+          "source": "우주코코볼 · 2026-11-12"
+        },
+        {
+          "title": "[맛집] [아기랑 맛집]과천 한성칼국수 후기 및 추천 | 주차정보, 메뉴| 서울....",
+          "url": "https://blog.naver.com/jimni_daily/224419839492",
+          "source": "짐니네 Archive · 2026-09-22"
+        }
+      ],
+      "blogSummary": "워낙 규모가 방대해 유모차가 필수이며, 동선 내 엘리베이터가 잘 갖춰져 있어 비 오는 날 이동하기 편합니다. 유아체험관은 3일 전 예약 경쟁이 치열하지만 36개월 미만 전용 공간이 따로 있어 어린 아기 동반 부모들의 만족도가 매우 높습니다.",
+      "noodleBlogSummary": "주차 관리원이 상주하는 넉넉한 전용 주차장과 아기의자가 구비되어 있어 아이 동반 방문이 수월합니다. 자극 없는 담백한 한우 사골 국물 칼국수와 부드러운 만두는 어린아이들도 거부감 없이 잘 먹습니다.",
+      "key": "국립과천과학관",
+      "envType": "both",
+      "latestDate": "2026-12-04",
+      "endDate": null,
+      "latestWeek": "12월 1주",
+      "latestPath": "docs/2026-12/2026-12-04.html",
+      "recommendCount": 1,
+      "appearances": [
+        {
+          "id": "2026-12-04",
+          "date": "2026-12-04",
+          "week": "12월 1주",
+          "path": "docs/2026-12/2026-12-04.html"
+        }
+      ],
+      "clusterId": "c-5",
+      "groupCount": 4,
+      "relatedSpots": [
+        {
+          "key": "국립과천과학관가을특별기획전《미래모빌리티&자연사관》",
+          "title": "국립과천과학관 가을 특별 기획전 《미래 모빌리티 & 자연사관》",
+          "latestDate": "2026-11-13"
+        },
+        {
+          "key": "국립과천과학관가을특별전(공룡동산&유아체험관)",
+          "title": "국립과천과학관 가을 특별전 (공룡동산 & 유아체험관)",
+          "latestDate": "2026-10-30"
+        },
+        {
+          "key": "국립과천과학관《레트로&퓨처》",
+          "title": "국립과천과학관 《레트로 & 퓨처》",
+          "latestDate": "2026-10-17"
+        }
+      ]
+    },
     {
       "type": "festival",
       "day": "sun",
@@ -68,7 +504,7 @@
           "path": "docs/2026-11/2026-11-27.html"
         }
       ],
-      "clusterId": "c-0",
+      "clusterId": "c-6",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -136,7 +572,7 @@
           "path": "docs/2026-11/2026-11-27.html"
         }
       ],
-      "clusterId": "c-1",
+      "clusterId": "c-7",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -204,7 +640,7 @@
           "path": "docs/2026-11/2026-11-27.html"
         }
       ],
-      "clusterId": "c-2",
+      "clusterId": "c-8",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -278,7 +714,7 @@
           "path": "docs/2026-11/2026-11-27.html"
         }
       ],
-      "clusterId": "c-3",
+      "clusterId": "c-9",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -345,7 +781,7 @@
           "path": "docs/2026-11/2026-11-27.html"
         }
       ],
-      "clusterId": "c-4",
+      "clusterId": "c-10",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -413,7 +849,7 @@
           "path": "docs/2026-11/2026-11-27.html"
         }
       ],
-      "clusterId": "c-5",
+      "clusterId": "c-11",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -479,7 +915,7 @@
           "path": "docs/2026-11/2026-11-20.html"
         }
       ],
-      "clusterId": "c-6",
+      "clusterId": "c-12",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -545,7 +981,7 @@
           "path": "docs/2026-11/2026-11-20.html"
         }
       ],
-      "clusterId": "c-7",
+      "clusterId": "c-13",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -611,7 +1047,7 @@
           "path": "docs/2026-11/2026-11-20.html"
         }
       ],
-      "clusterId": "c-8",
+      "clusterId": "c-14",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -676,7 +1112,7 @@
           "path": "docs/2026-11/2026-11-20.html"
         }
       ],
-      "clusterId": "c-9",
+      "clusterId": "c-15",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -742,7 +1178,7 @@
           "path": "docs/2026-11/2026-11-20.html"
         }
       ],
-      "clusterId": "c-10",
+      "clusterId": "c-16",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -808,7 +1244,7 @@
           "path": "docs/2026-11/2026-11-20.html"
         }
       ],
-      "clusterId": "c-11",
+      "clusterId": "c-17",
       "groupCount": 3,
       "relatedSpots": [
         {
@@ -857,7 +1293,7 @@
           "path": "docs/2026-11/2026-11-14.html"
         }
       ],
-      "clusterId": "c-12",
+      "clusterId": "c-18",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -901,7 +1337,7 @@
           "path": "docs/2026-11/2026-11-14.html"
         }
       ],
-      "clusterId": "c-13",
+      "clusterId": "c-19",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -910,44 +1346,6 @@
           "latestDate": "2026-11-06"
         }
       ]
-    },
-    {
-      "type": "outing",
-      "day": "sat",
-      "driveMin": 30,
-      "badgeType": "🌳 나들이 2",
-      "badgeDay": "🌧️ 토요일 온실·실내",
-      "title": "수원 일월수목원",
-      "drive": "🚗 자차 약 30분 (수원시 장안구)",
-      "summary": "무장애(BF) 설계의 대형 유리온실 전시온실에서 비를 피하며 사막·지중해 식물을 관찰할 수 있는 도심형 수목원입니다.",
-      "girl": "전시온실 내 선인장·올리브나무 등 이색 식물 관찰 및 비 그친 후 인접 일월공원 '꿈꾸는 놀이터 자연바람' 놀이",
-      "boy": "단차 없는 무장애 온실 데크길을 따라 유모차로 편안하게 이동하며 물고기·식물 구경",
-      "tip": "방문자센터 1층에 수유실, 기저귀교환대, 아기의자 완비 및 유모차 대여 가능. 6세 이하 무료 입장(성인 4,000원, 7~12세 1,500원, 09:30~17:30).",
-      "parking": "전용 주차장 유료(3시간 이내 2,000원 / 3~6시간 3,000원 / 6~9시간 4,000원, 경차·저공해·다자녀 50% 감면). 주말 낮 만차 시 일월공원 인근 공영주차장 이용.",
-      "noodleTag": "🍜 다선칼국수 본점",
-      "noodleName": "🍜 연계 국수집: 다선칼국수 본점 (차로 12분)",
-      "noodleDesc": "화~일 11:30~23:00 운영. 슴슴하고 감칠맛 나는 맑은 바지락칼국수와 보리밥 서비스가 인기이며, 점심 피크(12시대) 웨이팅을 피해 11:30 전이나 13시 이후 방문 추천.",
-      "placeQuery": "수원 일월수목원",
-      "foodQuery": "수원역 다선칼국수 본점",
-      "siteUrl": "https://www.suwon.go.kr/sw-www/sw-iwarbor/sw-iwarbor-02/sw-iwarbor-02-01/sw-iwarbor-02-01-03.jsp",
-      "key": "수원일월수목원",
-      "envType": "both",
-      "latestDate": "2026-11-14",
-      "endDate": null,
-      "latestWeek": "11월 2주",
-      "latestPath": "docs/2026-11/2026-11-14.html",
-      "recommendCount": 1,
-      "appearances": [
-        {
-          "id": "2026-11-14",
-          "date": "2026-11-14",
-          "week": "11월 2주",
-          "path": "docs/2026-11/2026-11-14.html"
-        }
-      ],
-      "clusterId": "c-14",
-      "groupCount": 1,
-      "relatedSpots": []
     },
     {
       "type": "outing",
@@ -983,7 +1381,7 @@
           "path": "docs/2026-11/2026-11-14.html"
         }
       ],
-      "clusterId": "c-15",
+      "clusterId": "c-20",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -1027,7 +1425,7 @@
           "path": "docs/2026-11/2026-11-14.html"
         }
       ],
-      "clusterId": "c-16",
+      "clusterId": "c-21",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1065,7 +1463,7 @@
           "path": "docs/2026-11/2026-11-14.html"
         }
       ],
-      "clusterId": "c-17",
+      "clusterId": "c-22",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1103,7 +1501,7 @@
           "path": "docs/2026-11/2026-11-13.html"
         }
       ],
-      "clusterId": "c-18",
+      "clusterId": "c-23",
       "groupCount": 3,
       "relatedSpots": [
         {
@@ -1152,7 +1550,7 @@
           "path": "docs/2026-11/2026-11-13.html"
         }
       ],
-      "clusterId": "c-19",
+      "clusterId": "c-24",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1190,7 +1588,7 @@
           "path": "docs/2026-11/2026-11-13.html"
         }
       ],
-      "clusterId": "c-20",
+      "clusterId": "c-25",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1228,7 +1626,7 @@
           "path": "docs/2026-11/2026-11-13.html"
         }
       ],
-      "clusterId": "c-21",
+      "clusterId": "c-26",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1266,9 +1664,14 @@
           "path": "docs/2026-11/2026-11-13.html"
         }
       ],
-      "clusterId": "c-22",
-      "groupCount": 3,
+      "clusterId": "c-5",
+      "groupCount": 4,
       "relatedSpots": [
+        {
+          "key": "국립과천과학관",
+          "title": "국립과천과학관",
+          "latestDate": "2026-12-04"
+        },
         {
           "key": "국립과천과학관가을특별전(공룡동산&유아체험관)",
           "title": "국립과천과학관 가을 특별전 (공룡동산 & 유아체험관)",
@@ -1315,7 +1718,7 @@
           "path": "docs/2026-11/2026-11-13.html"
         }
       ],
-      "clusterId": "c-23",
+      "clusterId": "c-28",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1352,7 +1755,7 @@
           "path": "docs/2026-11/2026-11-06.html"
         }
       ],
-      "clusterId": "c-24",
+      "clusterId": "c-29",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1389,7 +1792,7 @@
           "path": "docs/2026-11/2026-11-06.html"
         }
       ],
-      "clusterId": "c-11",
+      "clusterId": "c-17",
       "groupCount": 3,
       "relatedSpots": [
         {
@@ -1437,7 +1840,7 @@
           "path": "docs/2026-11/2026-11-06.html"
         }
       ],
-      "clusterId": "c-13",
+      "clusterId": "c-19",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -1480,7 +1883,7 @@
           "path": "docs/2026-11/2026-11-06.html"
         }
       ],
-      "clusterId": "c-27",
+      "clusterId": "c-32",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1517,7 +1920,7 @@
           "path": "docs/2026-11/2026-11-06.html"
         }
       ],
-      "clusterId": "c-28",
+      "clusterId": "c-33",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1554,7 +1957,7 @@
           "path": "docs/2026-11/2026-11-06.html"
         }
       ],
-      "clusterId": "c-29",
+      "clusterId": "c-34",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1591,7 +1994,7 @@
           "path": "docs/2026-10/2026-10-30.html"
         }
       ],
-      "clusterId": "c-30",
+      "clusterId": "c-35",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1628,7 +2031,7 @@
           "path": "docs/2026-10/2026-10-30.html"
         }
       ],
-      "clusterId": "c-2",
+      "clusterId": "c-8",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -1671,7 +2074,7 @@
           "path": "docs/2026-10/2026-10-30.html"
         }
       ],
-      "clusterId": "c-32",
+      "clusterId": "c-37",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1708,9 +2111,14 @@
           "path": "docs/2026-10/2026-10-30.html"
         }
       ],
-      "clusterId": "c-22",
-      "groupCount": 3,
+      "clusterId": "c-5",
+      "groupCount": 4,
       "relatedSpots": [
+        {
+          "key": "국립과천과학관",
+          "title": "국립과천과학관",
+          "latestDate": "2026-12-04"
+        },
         {
           "key": "국립과천과학관가을특별기획전《미래모빌리티&자연사관》",
           "title": "국립과천과학관 가을 특별 기획전 《미래 모빌리티 & 자연사관》",
@@ -1756,7 +2164,7 @@
           "path": "docs/2026-10/2026-10-30.html"
         }
       ],
-      "clusterId": "c-12",
+      "clusterId": "c-18",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -1799,7 +2207,7 @@
           "path": "docs/2026-10/2026-10-30.html"
         }
       ],
-      "clusterId": "c-35",
+      "clusterId": "c-40",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -1836,9 +2244,15 @@
           "path": "docs/2026-10/2026-10-23.html"
         }
       ],
-      "clusterId": "c-36",
-      "groupCount": 1,
-      "relatedSpots": []
+      "clusterId": "c-0",
+      "groupCount": 2,
+      "relatedSpots": [
+        {
+          "key": "화성우리꽃식물원",
+          "title": "화성 우리꽃식물원",
+          "latestDate": "2026-12-04"
+        }
+      ]
     },
     {
       "type": "outing",
@@ -1873,7 +2287,7 @@
           "path": "docs/2026-10/2026-10-23.html"
         }
       ],
-      "clusterId": "c-37",
+      "clusterId": "c-42",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -1916,7 +2330,7 @@
           "path": "docs/2026-10/2026-10-23.html"
         }
       ],
-      "clusterId": "c-38",
+      "clusterId": "c-43",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -1959,7 +2373,7 @@
           "path": "docs/2026-10/2026-10-23.html"
         }
       ],
-      "clusterId": "c-18",
+      "clusterId": "c-23",
       "groupCount": 3,
       "relatedSpots": [
         {
@@ -2007,7 +2421,7 @@
           "path": "docs/2026-10/2026-10-23.html"
         }
       ],
-      "clusterId": "c-40",
+      "clusterId": "c-45",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -2044,7 +2458,7 @@
           "path": "docs/2026-10/2026-10-23.html"
         }
       ],
-      "clusterId": "c-41",
+      "clusterId": "c-46",
       "groupCount": 1,
       "relatedSpots": []
     },
@@ -2081,7 +2495,7 @@
           "path": "docs/2026-10/2026-10-17.html"
         }
       ],
-      "clusterId": "c-37",
+      "clusterId": "c-42",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -2124,7 +2538,7 @@
           "path": "docs/2026-10/2026-10-17.html"
         }
       ],
-      "clusterId": "c-38",
+      "clusterId": "c-43",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -2167,7 +2581,7 @@
           "path": "docs/2026-10/2026-10-17.html"
         }
       ],
-      "clusterId": "c-15",
+      "clusterId": "c-20",
       "groupCount": 2,
       "relatedSpots": [
         {
@@ -2210,9 +2624,14 @@
           "path": "docs/2026-10/2026-10-17.html"
         }
       ],
-      "clusterId": "c-22",
-      "groupCount": 3,
+      "clusterId": "c-5",
+      "groupCount": 4,
       "relatedSpots": [
+        {
+          "key": "국립과천과학관",
+          "title": "국립과천과학관",
+          "latestDate": "2026-12-04"
+        },
         {
           "key": "국립과천과학관가을특별기획전《미래모빌리티&자연사관》",
           "title": "국립과천과학관 가을 특별 기획전 《미래 모빌리티 & 자연사관》",
@@ -2258,7 +2677,7 @@
           "path": "docs/2026-10/2026-10-17.html"
         }
       ],
-      "clusterId": "c-11",
+      "clusterId": "c-17",
       "groupCount": 3,
       "relatedSpots": [
         {
@@ -2306,7 +2725,7 @@
           "path": "docs/2026-10/2026-10-17.html"
         }
       ],
-      "clusterId": "c-18",
+      "clusterId": "c-23",
       "groupCount": 3,
       "relatedSpots": [
         {
